@@ -1,1 +1,5 @@
-# lullagrave.github.io
+# LULLAGRAVE
+
+Frostlune — Electronic Press Kit
+
+https://lullagrave.github.io/
