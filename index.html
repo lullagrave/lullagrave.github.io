@@ -449,16 +449,40 @@
 
     .logo-meta .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
 
-    html[data-theme="dark"] .logo-card.variant-light,
-    html[data-theme="light"] .logo-card.variant-dark { opacity: 0.72; }
-    body.is-parallel .logo-card.variant-light,
-    body.is-parallel .logo-card.variant-dark { opacity: 1; }
+    /* 현재 테마와 다른 배경의 카드는 설명부만 낮춰 보여 준다(이미지는 원색 유지) */
+    html[data-theme="dark"] .logo-card.variant-light .logo-meta,
+    html[data-theme="light"] .logo-card.variant-dark .logo-meta { opacity: 0.62; }
+    body.is-parallel .logo-card .logo-meta { opacity: 1; }
+
+    body.is-parallel #logos .section-head { border-bottom-color: transparent; position: relative; }
+    body.is-parallel #logos .section-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, #4A4852 0 50%, #E9E6EE 50% 100%);
+      opacity: 0.6;
+    }
 
     /* ---------- characters ---------- */
     .char-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .char-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 400px) {
+      .char-grid { grid-template-columns: 1fr; }
     }
 
     .char-card {
