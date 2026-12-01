@@ -2,808 +2,640 @@
 <html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="LULLAGRAVE · Frostlune 공식 EPK — 영어 보컬 프로젝트 LULLAGRAVE의 소개, 로고와 캐릭터 5종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
   <title>LULLAGRAVE · Frostlune — Electronic Press Kit</title>
-  <meta name="description" content="LULLAGRAVE — Frostlune의 영어 보컬 프로젝트. 프레스용 바이오(English / 한국어), 통합 로고 Dark·Light 다운로드(PNG · SVG · 640×640 JPG), 캐릭터 시안 5종, 컬러·타이포그래피·로고 사용 규칙, 공식 채널과 연락처." />
-  <meta name="theme-color" content="#1A1620" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="LULLAGRAVE · Frostlune — Electronic Press Kit" />
-  <meta property="og:description" content="자장가로 들리다가 무덤가에서 끝나는 노래. Frostlune 레이블의 영어 보컬 프로젝트." />
-  <meta property="og:url" content="https://lullagrave.github.io/" />
-  <meta property="og:image" content="https://lullagrave.github.io/assets/lullagrave-frostlune-dark.jpg" />
-  <link rel="icon" type="image/png" href="assets/lullagrave-frostlune-dark.png" />
+  <!-- 파비콘: 통합 로고(초승달 심볼)를 그대로 쓴다 -->
+  <link rel="icon" type="image/svg+xml" href="assets/lullagrave-frostlune-dark.svg" />
+  <link rel="icon" type="image/png" sizes="640x640" href="assets/lullagrave-frostlune-dark.png" />
   <link rel="apple-touch-icon" href="assets/lullagrave-frostlune-dark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Marcellus&display=swap" rel="stylesheet" />
   <script>
+    /* 테마 복원: 그리기 전에 적용해 깜빡임 방지 */
     (function () {
       try {
-        var m = localStorage.getItem('lullagrave_mode');
-        if (m === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        var t = localStorage.getItem('lullagrave_theme');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
       } catch (e) {}
     })();
   </script>
   <style>
+    /* ---------- Brand tokens ---------- */
     :root {
-      --soil: #1A1620;
-      --head: #4A4852;
-      --moon: #E9E6EE;
-      --frost: #9FB3C8;
-      --rose: #8C4A5E;
-
-      --serif: "Marcellus", "Cormorant Garamond", Georgia, serif;
-      --sans: "Jost", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
-
-      --t: 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      --maxw: 1060px;
+      --soil: #1A1620;      /* Grave Soil */
+      --stone: #4A4852;     /* Headstone */
+      --moon: #E9E6EE;      /* Moonmilk */
+      --frost: #9FB3C8;     /* Frost Veil */
+      --rose: #8C4A5E;      /* Wilted Rose */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --display: "Marcellus", "Cormorant Garamond", "Times New Roman", serif;
+      --body: "Jost", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     html[data-theme="dark"] {
-      --bg: #1A1620;
-      --text: #E9E6EE;
-      --muted: #928F9B;
-      --dim: #6E6B77;
-      --line: rgba(233, 230, 238, 0.14);
-      --line-soft: rgba(233, 230, 238, 0.07);
-      --surface: rgba(233, 230, 238, 0.035);
-      --surface-2: rgba(233, 230, 238, 0.06);
-      --pill: rgba(233, 230, 238, 0.06);
-      --rose-text: #C08D9C;
-      --frost-text: #A9BCCE;
-      --halo: radial-gradient(120% 55% at 50% -8%, rgba(159, 179, 200, 0.13), rgba(159, 179, 200, 0) 62%);
-      --stage-dark: #1A1620;
-      --stage-light: #E9E6EE;
+      --bg: var(--soil);
+      --surface: #221D29;
+      --line: rgba(233, 230, 238, 0.12);
+      --text: var(--moon);
+      --muted: #A7A2B2;
+      --link: var(--frost);
+      --accent-text: #D49AAB;
+      --btn-bg: var(--rose);
+      --btn-text: var(--moon);
       color-scheme: dark;
     }
 
     html[data-theme="light"] {
-      --bg: #E9E6EE;
-      --text: #1A1620;
-      --muted: #5A5763;
-      --dim: #6F6C78;
-      --line: rgba(26, 22, 32, 0.16);
-      --line-soft: rgba(26, 22, 32, 0.08);
-      --surface: rgba(26, 22, 32, 0.025);
-      --surface-2: rgba(26, 22, 32, 0.05);
-      --pill: rgba(26, 22, 32, 0.05);
-      --rose-text: #8C4A5E;
-      --frost-text: #4B6781;
-      --halo: radial-gradient(120% 55% at 50% -8%, rgba(140, 74, 94, 0.10), rgba(140, 74, 94, 0) 62%);
-      --stage-dark: #1A1620;
-      --stage-light: #E9E6EE;
+      --bg: var(--moon);
+      --surface: #F5F3F8;
+      --line: rgba(26, 22, 32, 0.12);
+      --text: var(--soil);
+      --muted: #5E5A68;
+      --link: #4C6680;
+      --accent-text: var(--rose);
+      --btn-bg: var(--rose);
+      --btn-text: #F5F3F8;
       color-scheme: light;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+    }
 
     body {
-      background: var(--halo), var(--bg);
-      background-repeat: no-repeat;
-      color: var(--text);
-      font-family: var(--sans);
-      font-weight: 300;
+      font-family: var(--body);
+      font-weight: 400;
       font-size: 16px;
       line-height: 1.65;
-      letter-spacing: 0.01em;
+      background: var(--bg);
+      color: var(--text);
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      transition: background-color var(--t), color var(--t);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: background 0.4s var(--ease), color 0.4s var(--ease);
     }
 
-    ::selection { background: rgba(140, 74, 94, 0.35); }
+    a { color: var(--link); text-underline-offset: 3px; }
+    img { max-width: 100%; display: block; }
 
-    a { color: var(--frost-text); text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
 
     .container {
-      max-width: var(--maxw);
+      max-width: 980px;
       margin: 0 auto;
-      padding: 40px 28px 72px;
+      padding: 20px 24px 72px;
     }
 
-    /* ---------- top bar ---------- */
-    header.top {
+    /* ---------- Top bar ---------- */
+    .topbar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--line-soft);
+      gap: 12px;
+      padding-bottom: 16px;
     }
 
-    .eyebrow {
-      font-size: 11.5px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+    .topbar .label {
+      font-size: 14px;
       color: var(--muted);
-      font-weight: 400;
     }
 
     .mode-switch {
       display: inline-flex;
-      gap: 2px;
-      padding: 4px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: var(--pill);
+      padding: 3px;
     }
 
     .mode-btn {
-      font-family: var(--sans);
-      font-size: 12.5px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--muted);
-      background: transparent;
+      background: none;
       border: 0;
       border-radius: 999px;
-      padding: 7px 15px;
+      padding: 6px 14px;
       cursor: pointer;
-      transition: color 0.2s ease, background var(--t);
-      white-space: nowrap;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
     }
 
-    .mode-btn:hover { color: var(--text); }
-
-    .mode-btn[aria-pressed="true"] {
-      background: var(--rose);
-      color: #F4EFF2;
+    .mode-btn.active {
+      background: var(--text);
+      color: var(--bg);
     }
 
-    /* ---------- hero ---------- */
-    .hero { padding: 92px 0 76px; text-align: center; }
-
-    .pron {
-      font-size: 14px;
-      letter-spacing: 0.12em;
-      color: var(--frost-text);
-      margin-bottom: 30px;
-      font-weight: 300;
-    }
-
-    .pron span {
-      color: var(--muted);
-      margin-left: 14px;
-      letter-spacing: 0.16em;
-      font-size: 12.5px;
-      text-transform: uppercase;
+    /* ---------- Hero: the one loud moment ---------- */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--line);
     }
 
     .wordmark {
-      font-family: var(--serif);
+      font-family: var(--display);
       font-weight: 400;
-      font-size: clamp(2.15rem, 8.4vw, 4.6rem);
-      line-height: 1.12;
-      letter-spacing: 0.2em;
-      text-indent: 0.2em;
-      margin: 0 0 34px;
+      font-size: clamp(34px, 9vw, 104px);
+      letter-spacing: clamp(0.08em, 1.4vw, 0.18em);
+      line-height: 1;
+      white-space: nowrap;
     }
 
-    .wordmark em {
-      font-style: normal;
-      -webkit-text-stroke: 0.55px currentColor;
+    /* 이중 청취: LULLA가 먼저 들리고, GRAVE가 늦게 가라앉는다 */
+    .wordmark .lulla { opacity: 0.62; }
+    .wordmark .grave { opacity: 1; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .wordmark .lulla {
+        opacity: 0;
+        animation: lull-in 1s var(--ease) 0.15s forwards;
+      }
+      .wordmark .grave {
+        opacity: 0;
+        animation: grave-in 1.6s var(--ease) 1.2s forwards;
+      }
     }
 
-    .tagline {
-      max-width: 40em;
-      margin: 0 auto;
-      font-size: 16.5px;
+    @keyframes lull-in {
+      from { opacity: 0; }
+      to { opacity: 0.62; }
+    }
+
+    @keyframes grave-in {
+      from { opacity: 0; filter: blur(8px); transform: translateY(0.06em); }
+      to { opacity: 1; filter: blur(0); transform: none; }
+    }
+
+    .pron {
+      margin-top: 22px;
+      font-size: 15px;
       color: var(--muted);
-      font-weight: 300;
-    }
-
-    .tagline .en {
-      display: block;
-      margin-top: 10px;
-      font-family: var(--serif);
-      font-size: 14.5px;
-      letter-spacing: 0.1em;
-      color: var(--dim);
-    }
-
-    /* ---------- nav ---------- */
-    nav.quick-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 26px;
-      justify-content: center;
-      padding: 22px 0;
-      border-top: 1px solid var(--line-soft);
-      border-bottom: 1px solid var(--line-soft);
-      margin-bottom: 8px;
-    }
-
-    nav.quick-nav a {
-      font-size: 12.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
-
-    nav.quick-nav a:hover { color: var(--frost-text); text-decoration: none; }
-
-    /* ---------- sections ---------- */
-    section.block { padding: 78px 0 0; scroll-margin-top: 24px; }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .sec-index {
-      font-family: var(--serif);
-      font-size: 12px;
-      letter-spacing: 0.18em;
-      color: var(--frost-text);
-    }
-
-    .section-head h2 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: 17px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    .sec-note {
-      margin-left: auto;
-      font-size: 12.5px;
-      color: var(--dim);
       letter-spacing: 0.02em;
     }
 
-    .lead {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 46em;
-      margin-bottom: 26px;
+    .tagline {
+      margin-top: 28px;
+      font-family: var(--display);
+      font-size: clamp(20px, 3.2vw, 28px);
+      line-height: 1.35;
+      max-width: 20em;
     }
 
-    /* ---------- bio ---------- */
-    .bio-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .bio-card {
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      background: var(--surface);
-      padding: 28px 30px 30px;
-      position: relative;
-    }
-
-    .bio-card .bio-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .bio-lang {
-      font-family: var(--serif);
-      font-size: 12px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--frost-text);
-    }
-
-    .bio-body p { margin-bottom: 14px; font-size: 15.5px; }
-    .bio-body p:last-child { margin-bottom: 0; }
-    .bio-body p.en-body { font-size: 15.5px; line-height: 1.72; }
-
-    .facts {
-      margin-top: 26px;
-      border-top: 1px solid var(--line-soft);
-      padding-top: 20px;
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 8px 20px;
-      font-size: 13.5px;
-    }
-
-    .facts dt { color: var(--dim); letter-spacing: 0.06em; }
-    .facts dd { color: var(--text); }
-    .facts dd small { color: var(--muted); }
-
-    .frost-box {
-      margin-top: 20px;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      background: var(--surface);
-      padding: 30px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .frost-box h3 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: 22px;
-      letter-spacing: 0.14em;
-      margin-bottom: 12px;
-    }
-
-    .frost-box p {
-      font-size: 14.5px;
+    .tagline-ko {
+      margin-top: 10px;
       color: var(--muted);
       max-width: 34em;
     }
 
-    .frost-box .sister {
-      font-size: 13.5px;
-      letter-spacing: 0.02em;
+    /* ---------- Nav ---------- */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 22px;
+      padding: 18px 0;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 2px;
-      white-space: nowrap;
+      font-size: 15px;
     }
 
-    /* ---------- buttons ---------- */
-    .btn {
-      font-family: var(--sans);
-      font-size: 12.5px;
+    .quick-nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .quick-nav a:hover { color: var(--text); }
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 56px 0 8px;
+    }
+
+    section > h2 {
+      font-family: var(--display);
       font-weight: 400;
-      letter-spacing: 0.1em;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.2;
+    }
+
+    section > .lede {
+      margin-top: 8px;
+      color: var(--muted);
+      max-width: 40em;
+    }
+
+    h3 {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn,
+    .copy-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 16px;
-      border: 1px solid var(--line);
+      gap: 6px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
       border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
+      padding: 7px 16px;
       cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      text-decoration: none;
-      line-height: 1.4;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
     }
 
-    .btn:hover {
+    .btn {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid var(--btn-bg);
+    }
+
+    .copy-btn {
+      background: none;
       color: var(--text);
-      border-color: var(--frost);
-      text-decoration: none;
-    }
-
-    .btn.done {
-      color: var(--rose-text);
-      border-color: var(--rose);
-    }
-
-    .btn-primary {
-      border-color: var(--rose);
-      color: var(--rose-text);
-    }
-
-    .btn-primary:hover {
-      background: rgba(140, 74, 94, 0.12);
-      color: var(--rose-text);
-      border-color: var(--rose);
-    }
-
-    .btn svg { width: 13px; height: 13px; flex: none; }
-
-    /* ---------- logos ---------- */
-    .logo-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .logo-card {
       border: 1px solid var(--line);
-      border-radius: 3px;
-      overflow: hidden;
-      transition: opacity var(--t), border-color var(--t);
     }
+
+    .copy-btn svg { width: 15px; height: 15px; }
+    .copy-btn.done { border-color: var(--accent-text); color: var(--accent-text); }
+
+    /* ---------- Bio ---------- */
+    .bio-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 40px;
+    }
+
+    .bio-lang {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .bio-lang-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .bio-lang-head .lang {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .bio-text { max-width: 36em; }
+
+    .label-card {
+      margin-top: 8px;
+      padding: 22px 24px;
+      background: var(--surface);
+      border-radius: 8px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .label-card p { color: var(--muted); max-width: 44em; }
+
+    /* ---------- Logos ---------- */
+    .logo-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 480px;
+      gap: 20px;
+    }
+
+    body.is-parallel .logo-grid {
+      max-width: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .logo-card { display: none; flex-direction: column; gap: 12px; }
+    html[data-theme="dark"] .logo-card.variant-dark { display: flex; }
+    html[data-theme="light"] .logo-card.variant-light { display: flex; }
+    body.is-parallel .logo-card.variant-dark,
+    body.is-parallel .logo-card.variant-light { display: flex; }
 
     .logo-stage {
       aspect-ratio: 1 / 1;
-      display: grid;
-      place-items: center;
-      padding: 0;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
 
-    .logo-stage.dark { background: var(--stage-dark); }
-    .logo-stage.light { background: var(--stage-light); }
+    .stage-dark { background: var(--soil); color: var(--moon); }
+    .stage-light { background: var(--moon); color: var(--soil); }
 
-    .logo-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
+    .logo-stage img { width: 100%; height: 100%; object-fit: contain; }
 
-    .logo-meta {
-      padding: 18px 20px 20px;
-      border-top: 1px solid var(--line-soft);
-      background: var(--surface);
-    }
-
-    .logo-meta h3 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: 14px;
+    /* 로고 파일이 아직 없을 때: 워드마크 텍스트로 대체 */
+    .stage-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display);
+      font-size: clamp(18px, 4vw, 30px);
       letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
+      text-align: center;
     }
 
-    .logo-meta .sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .logo-meta .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    /* 현재 테마와 다른 배경의 카드는 설명부만 낮춰 보여 준다(이미지는 원색 유지) */
-    html[data-theme="dark"] .logo-card.variant-light .logo-meta,
-    html[data-theme="light"] .logo-card.variant-dark .logo-meta { opacity: 0.62; }
-    body.is-parallel .logo-card .logo-meta { opacity: 1; }
-
-    body.is-parallel #logos .section-head { border-bottom-color: transparent; position: relative; }
-    body.is-parallel #logos .section-head::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1px;
-      background: linear-gradient(90deg, #4A4852 0 50%, #E9E6EE 50% 100%);
+    .stage-fallback small {
+      font-family: var(--body);
+      font-size: 13px;
+      letter-spacing: 0.04em;
       opacity: 0.6;
     }
 
-    /* ---------- characters ---------- */
+    .is-missing img { display: none; }
+    .is-missing .stage-fallback { display: flex; }
+    .is-missing .dl-only { display: none; }
+
+    .logo-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo-meta .title { font-weight: 500; }
+    .logo-meta .sub { font-size: 14px; color: var(--muted); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .btn-row .btn,
+    .btn-row .copy-btn { padding: 6px 13px; font-size: 13px; }
+
+    .note-line {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 46em;
+    }
+
+    /* ---------- Characters ---------- */
     .char-grid {
+      margin-top: 28px;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    @media (max-width: 980px) {
-      .char-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 640px) {
-      .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 400px) {
-      .char-grid { grid-template-columns: 1fr; }
+      gap: 14px;
     }
 
     .char-card {
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      overflow: hidden;
-      background: var(--surface);
       display: flex;
       flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
     }
 
     .char-card figure {
       margin: 0;
       aspect-ratio: 3 / 4;
       overflow: hidden;
-      background: #14111a;
+      background: #14111A;
     }
 
     .char-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
-      display: block;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      object-position: center 12%;
+      transition: transform 0.7s var(--ease);
     }
 
-    .char-card:hover img { transform: scale(1.025); }
+    .char-card:hover img { transform: scale(1.03); }
 
-    .char-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 0; flex: 1; }
-
-    .char-body .style-en {
-      font-family: var(--serif);
-      font-size: 12.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-
-    .char-body .style-kr {
-      font-size: 12.5px;
-      color: var(--frost-text);
-      margin-bottom: 8px;
-      letter-spacing: 0.04em;
-    }
-
-    .char-body p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 14px;
+    .char-body {
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
       flex: 1;
     }
 
-    .char-body .btn { align-self: flex-start; font-size: 11.5px; padding: 6px 13px; }
-
-    .char-note {
-      margin-top: 20px;
-      font-size: 12.5px;
-      color: var(--dim);
-      border-left: 2px solid var(--line);
-      padding-left: 14px;
-      max-width: 52em;
+    .char-body .style-en {
+      font-family: var(--display);
+      font-size: 17px;
+      line-height: 1.25;
     }
 
-    /* ---------- release ---------- */
-    .release-box {
-      border: 1px dashed var(--line);
-      border-radius: 3px;
-      padding: 74px 28px;
-      text-align: center;
-    }
-
-    .release-box p {
-      font-family: var(--serif);
-      font-size: clamp(15px, 2.4vw, 19px);
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .release-box .tag {
-      display: inline-block;
-      font-family: var(--sans);
-      font-size: 10.5px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--rose-text);
-      margin-bottom: 18px;
-    }
-
-    /* ---------- channels ---------- */
-    .channel-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      border-top: 1px solid var(--line-soft);
-    }
-
-    .channel-row {
-      display: grid;
-      grid-template-columns: 170px 1fr auto;
-      align-items: baseline;
-      gap: 14px;
-      padding: 18px 2px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .channel-row .name {
-      font-family: var(--serif);
-      font-size: 15px;
-      letter-spacing: 0.08em;
-    }
-
-    .channel-row .handle { font-size: 13px; color: var(--frost-text); }
-
-    .channel-row .state {
-      font-size: 11.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--dim);
-      justify-self: end;
-    }
-
-    @media (max-width: 560px) {
-      .channel-row { grid-template-columns: 1fr auto; row-gap: 2px; }
-      .channel-row .handle { grid-column: 1 / -1; }
-    }
-
-    .contact-card {
-      margin-top: 26px;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      padding: 28px 30px;
-      background: var(--surface);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .contact-card .addr {
-      font-family: var(--serif);
-      font-size: clamp(18px, 3vw, 24px);
-      letter-spacing: 0.05em;
-    }
-
-    .contact-card .desc { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
-
-    .contact-card .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .caution {
-      margin-top: 18px;
+    .char-body .style-ko {
       font-size: 13px;
       color: var(--muted);
-      max-width: 52em;
+      letter-spacing: 0.02em;
     }
 
-    /* ---------- palette & type ---------- */
-    .palette {
+    .char-body p {
+      margin-top: 5px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .char-body .btn {
+      margin-top: auto;
+      justify-content: center;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .char-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .char-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .char-card { flex-direction: row; }
+      .char-card figure { width: 42%; flex: none; }
+      .char-body { padding: 14px 16px 16px; }
+    }
+
+    /* ---------- Release ---------- */
+    .release-empty {
+      margin-top: 28px;
+      padding: 32px 28px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 6px;
+    }
+
+    .release-empty .en { color: var(--muted); }
+
+    /* ---------- Channels ---------- */
+    .channel-list {
+      margin-top: 28px;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .channel-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .channel-list .name { font-weight: 500; }
+    .channel-list .handle { color: var(--muted); font-size: 15px; text-align: right; }
+    .channel-list a.handle { color: var(--link); }
+
+    .contact {
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--surface);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact .mail {
+      font-family: var(--display);
+      font-size: clamp(20px, 3.4vw, 26px);
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact .note { margin-top: 4px; font-size: 14px; color: var(--muted); }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ---------- Brand ---------- */
+    .palette {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 40px;
     }
 
     .swatch {
-      text-align: left;
-      font-family: var(--sans);
-      background: transparent;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      padding: 0 0 14px;
-      overflow: hidden;
-      cursor: pointer;
+      font: inherit;
       color: inherit;
-      transition: border-color 0.2s ease;
+      text-align: left;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      display: grid;
+      gap: 8px;
     }
-
-    .swatch:hover { border-color: var(--frost); }
 
     .swatch .chip {
       display: block;
-      height: 92px;
-      border-bottom: 1px solid var(--line-soft);
-      box-shadow: inset 0 0 0 1px var(--line-soft);
-      transition: filter 0.2s ease;
+      aspect-ratio: 3 / 4;
+      border-radius: 4px;
+      border: 1px solid var(--line);
     }
 
-    .swatch .p-name {
-      display: block;
-      font-size: 13px;
-      padding: 12px 14px 0;
-      letter-spacing: 0.04em;
+    .swatch .sw-name { font-weight: 500; font-size: 15px; }
+    .swatch .hex { font-size: 14px; color: var(--muted); }
+    .swatch .role { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .spec-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
     }
-
-    .swatch .p-hex {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      padding: 1px 14px 0;
-      letter-spacing: 0.1em;
-    }
-
-    .swatch .p-role {
-      display: block;
-      font-size: 11.5px;
-      color: var(--dim);
-      padding: 6px 14px 0;
-      line-height: 1.5;
-    }
-
-    .swatch.done .p-hex { color: var(--rose-text); }
-
-    .type-spec { border-top: 1px solid var(--line-soft); margin-bottom: 40px; }
 
     .type-row {
-      display: flex;
-      align-items: baseline;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 18px 2px;
-      border-bottom: 1px solid var(--line-soft);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 4px;
     }
 
-    .type-sample {
-      font-family: var(--serif);
-      font-size: 26px;
-      letter-spacing: 0.18em;
-      min-width: 200px;
-    }
+    .type-row .meta { font-size: 14px; color: var(--muted); }
 
-    .type-sample.sans {
-      font-family: var(--sans);
-      font-weight: 300;
-      font-size: 17px;
-      letter-spacing: 0.01em;
-      line-height: 1.65;
-    }
-
-    .type-desc { font-size: 12.5px; color: var(--muted); flex: 1; min-width: 200px; }
-
-    .rules { list-style: none; counter-reset: r; border-top: 1px solid var(--line-soft); }
-
-    .rules li {
-      counter-increment: r;
-      display: flex;
-      gap: 18px;
-      padding: 16px 2px;
-      border-bottom: 1px solid var(--line-soft);
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .rules li::before {
-      content: counter(r, decimal-leading-zero);
-      font-family: var(--serif);
-      font-size: 11.5px;
-      letter-spacing: 0.14em;
-      color: var(--frost-text);
-      padding-top: 4px;
-      flex: none;
-    }
-
-    .rules li span { color: var(--muted); }
-
-    /* ---------- footer ---------- */
-    footer {
-      margin-top: 88px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line-soft);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 22px;
-      justify-content: space-between;
-      font-size: 12.5px;
+    .rule-list {
+      margin-top: 14px;
+      padding-left: 1.1em;
+      display: grid;
+      gap: 6px;
       color: var(--muted);
     }
 
-    footer .right { color: var(--dim); }
-    footer a { color: var(--muted); border-bottom: 1px solid var(--line); }
+    .rule-list strong { color: var(--text); font-weight: 500; }
 
-    /* ---------- responsive ---------- */
-    @media (max-width: 720px) {
-      .container { padding: 26px 20px 56px; }
-      .hero { padding: 64px 0 52px; }
-      .logo-grid { grid-template-columns: 1fr; }
-      .facts { grid-template-columns: 96px 1fr; }
-      .frost-box, .contact-card { padding: 24px 20px; }
-      section.block { padding-top: 58px; }
-      .sec-note { margin-left: 0; width: 100%; }
-      .type-sample { min-width: 0; }
+    /* ---------- Footer ---------- */
+    footer {
+      margin-top: 72px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer a { color: inherit; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 760px) {
+      .hero { padding: 48px 0 40px; }
+      .bio-grid { grid-template-columns: minmax(0, 1fr); }
+      .palette { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .spec-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      body.is-parallel .logo-grid { gap: 10px; }
+      body.is-parallel .logo-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .channel-list li { flex-direction: column; gap: 2px; }
+      .channel-list .handle { text-align: left; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; animation: none !important; }
       html { scroll-behavior: auto; }
+      body, .mode-btn, .btn, .copy-btn { transition: none; }
     }
   </style>
 </head>
 <body>
   <div class="container">
 
-    <header class="top">
-      <span class="eyebrow">Frostlune &middot; Electronic Press Kit</span>
+    <div class="topbar">
+      <span class="label">Frostlune · Electronic Press Kit</span>
       <div class="mode-switch" role="group" aria-label="테마 전환">
         <button class="mode-btn" id="btn-light" type="button" onclick="setMode('light')" aria-pressed="false">Light</button>
         <button class="mode-btn" id="btn-dark" type="button" onclick="setMode('dark')" aria-pressed="false">Dark</button>
         <button class="mode-btn" id="btn-parallel" type="button" onclick="setMode('parallel')" aria-pressed="false">Parallel</button>
       </div>
-    </header>
-
-    <div class="hero">
-      <p class="pron">/ˈlʌl.ə.ɡreɪv/ <span>lullaby + grave</span></p>
-      <h1 class="wordmark">LULLA<em>GRAVE</em></h1>
-      <p class="tagline">
-        자장가로 들리다가 무덤가에서 끝나는 노래. Frostlune 레이블의 영어 보컬 프로젝트입니다.
-        <span class="en">Songs that rock you to sleep, and keep you there.</span>
-      </p>
     </div>
+
+    <header class="hero">
+      <h1 class="wordmark" aria-label="LULLAGRAVE"><span class="lulla" aria-hidden="true">LULLA</span><span class="grave" aria-hidden="true">GRAVE</span></h1>
+      <p class="pron">/ˈlʌl.ə.ɡreɪv/ &nbsp;lullaby + grave</p>
+      <p class="tagline" lang="en">Songs that rock you to sleep, and keep you there.</p>
+      <p class="tagline-ko">자장가로 들리다가 무덤가에서 끝나는 노래. Frostlune 레이블의 영어 보컬 프로젝트입니다.</p>
+    </header>
 
     <nav class="quick-nav" aria-label="섹션 이동">
       <a href="#bio">Bio</a>
@@ -811,350 +643,305 @@
       <a href="#characters">Characters</a>
       <a href="#release">Release</a>
       <a href="#channels">Channels &amp; Contact</a>
-      <a href="#palette">Palette &amp; Type</a>
+      <a href="#brand">Palette &amp; Type</a>
     </nav>
 
-    <!-- 01 BIO -->
-    <section class="block" id="bio">
-      <div class="section-head">
-        <span class="sec-index">01</span>
-        <h2>Bio</h2>
-        <span class="sec-note">프레스용 소개문입니다. 복사해서 그대로 쓸 수 있습니다.</span>
-      </div>
+    <!-- ===== Bio ===== -->
+    <section id="bio">
+      <h2>Bio</h2>
+      <p class="lede">프레스용 소개문입니다. 복사해서 그대로 쓸 수 있습니다.</p>
 
       <div class="bio-grid">
-        <article class="bio-card">
-          <div class="bio-top">
-            <span class="bio-lang">English</span>
-            <button class="btn" type="button" data-copy="#bio-en-src" aria-label="English 바이오 복사">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 6 0 0 0-2 2v7.5A2.5 2.5 0 0 0 6.5 15"/></svg>
+        <div class="bio-lang">
+          <div class="bio-lang-head">
+            <span class="lang">English</span>
+            <button class="copy-btn" type="button" data-copy="#bio-en" aria-label="영문 바이오 복사">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5.5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8v.7" /></svg>
               <span class="copy-label">Copy</span>
             </button>
           </div>
-          <div class="bio-body">
-            <p class="en-body">LULLAGRAVE is the English-language vocal project of Frostlune.</p>
-            <p class="en-body">The name joins <em>lullaby</em> and <em>grave</em>. Heard once, it is a song that rocks you to sleep; heard to the end, it stops at the graveside. That double hearing is the whole of the project.</p>
-            <p class="en-body">The music keeps its voice low and close — a single line of music box, slow synth air, and a vocal that never rises to a shout. Nothing is decorated with crosses, blood or raised stone. What is left is a quiet room, cooling moonlight, and the sense of someone staying beside you until you fall asleep.</p>
-            <p class="en-body">LULLAGRAVE is an independent act under Frostlune, the label and production house behind AEBRYTS. The two share a colour system and a way of building artwork, and speak in different languages: AEBRYTS in Japanese, LULLAGRAVE in English.</p>
-            <p class="en-body">The debut single is in preparation. Its date will be announced here first.</p>
-          </div>
-        </article>
+          <p class="bio-text" id="bio-en" lang="en">LULLAGRAVE is an English-language vocal project whose songs begin like lullabies and end at the graveside. Hushed, sinking vocals drift over cold, dreamlike synths, tracing the short distance between a song that puts you to sleep and a place where you stay asleep. LULLAGRAVE is produced by Frostlune, the label behind its sister project AEBRYTS.</p>
+        </div>
 
-        <article class="bio-card">
-          <div class="bio-top">
-            <span class="bio-lang">한국어</span>
-            <button class="btn" type="button" data-copy="#bio-ko-src" aria-label="한국어 바이오 복사">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 6 0 0 0-2 2v7.5A2.5 2.5 0 0 0 6.5 15"/></svg>
+        <div class="bio-lang">
+          <div class="bio-lang-head">
+            <span class="lang">한국어</span>
+            <button class="copy-btn" type="button" data-copy="#bio-ko" aria-label="국문 바이오 복사">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5.5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8v.7" /></svg>
               <span class="copy-label">복사</span>
             </button>
           </div>
-          <div class="bio-body">
-            <p>LULLAGRAVE는 Frostlune의 영어 보컬 프로젝트입니다.</p>
-            <p>이름은 lullaby(자장가)와 grave(무덤)를 합친 조어입니다. 한 번 들으면 잠들게 하는 노래이고, 끝까지 들으면 무덤가에서 멈추는 노래 — 그 이중의 청취가 이 프로젝트의 전부입니다.</p>
-            <p>목소리는 낮고 가깝게 붙어 있습니다. 오르골의 단선율과 느리게 깔리는 신스, 소리치지 않는 보컬. 십자가도, 피도, 높이 세운 묘비도 없습니다. 남는 것은 조용한 방과 식어가는 달빛, 그리고 잠들 때까지 곁에 머무는 사람의 감각입니다.</p>
-            <p>LULLAGRAVE는 AEBRYTS의 레이블이자 프로덕션 하우스인 Frostlune 산하의 독립 프로젝트입니다. 두 프로젝트는 색 체계와 아트워크 제작 방식을 공유하고, 언어만 다릅니다. AEBRYTS는 일본어, LULLAGRAVE는 영어입니다.</p>
-            <p>데뷔 싱글은 준비 중입니다. 발매일은 이 페이지에서 가장 먼저 공개됩니다.</p>
-          </div>
-        </article>
+          <p class="bio-text" id="bio-ko" lang="ko">LULLAGRAVE는 자장가처럼 부드럽게 시작해 끝내 무덤가에 닿는 노래를 부르는 영어 보컬 프로젝트입니다. 차갑고 몽환적인 신스 위로 속삭이듯 가라앉는 목소리를 얹어, 잠들게 하는 노래와 영원히 잠드는 자리 사이의 짧은 거리를 그립니다. 자매 프로젝트 AEBRYTS와 함께 레이블 Frostlune이 프로듀싱합니다.</p>
+        </div>
       </div>
 
-      <dl class="facts">
-        <dt>이름</dt><dd>LULLAGRAVE <small>(러러그레이브)</small></dd>
-        <dt>언어</dt><dd>English</dd>
-        <dt>레이블 · 프로듀서</dt><dd>Frostlune</dd>
-        <dt>배포</dt><dd>DistroKid — Frostlune의 두 번째 아티스트 슬롯</dd>
-        <dt>음악</dt><dd>다크 신스웨이브 계열, 더 느리고 몽환적인 방향 <small>(장르·템포 미정)</small></dd>
-        <dt>연락처</dt><dd><a href="mailto:lullagrave@gmail.com">lullagrave@gmail.com</a></dd>
-      </dl>
-
-      <div class="frost-box">
-        <div>
-          <h3>Frostlune</h3>
-          <p>LULLAGRAVE와 AEBRYTS의 레이블이자 프로덕션 하우스. 작사, 작곡, 프로듀싱부터 로고와 아트워크까지 직접 설계합니다.</p>
-        </div>
-        <a class="sister" href="https://aebryts.github.io/" target="_blank" rel="noopener">자매 프로젝트 AEBRYTS 보기 &rarr;</a>
+      <div class="label-card">
+        <h3>Frostlune</h3>
+        <p>LULLAGRAVE와 AEBRYTS의 레이블이자 프로덕션 하우스. 작사, 작곡, 프로듀싱부터 로고와 아트워크까지 직접 설계합니다.</p>
+        <p><a href="https://aebryts.github.io/" target="_blank" rel="noopener">자매 프로젝트 AEBRYTS 보기</a></p>
       </div>
     </section>
 
-    <!-- 02 LOGOS -->
-    <section class="block" id="logos">
-      <div class="section-head">
-        <span class="sec-index">02</span>
-        <h2>Logos</h2>
-        <span class="sec-note" id="logo-caption">아티스트와 레이블 통합 로고, Dark와 Light 2종입니다.</span>
-      </div>
+    <!-- ===== Logos ===== -->
+    <section id="logos">
+      <h2>Logos</h2>
+      <p class="lede" id="mode-caption">아티스트와 레이블 통합 로고, Dark와 Light 2종입니다.</p>
 
       <div class="logo-grid">
         <div class="logo-card variant-dark">
-          <div class="logo-stage dark">
-            <img src="assets/lullagrave-frostlune-dark.png" width="640" height="640"
-                 alt="LULLAGRAVE · Frostlune 통합 로고 — Grave Soil(#1A1620) 배경, 초승달 심볼과 워드마크" />
+          <div class="logo-stage stage-dark">
+            <img src="assets/lullagrave-frostlune-dark.jpg" width="640" height="640"
+                 alt="LULLAGRAVE · Frostlune 통합 로고, Dark (Grave Soil 배경)"
+                 onerror="this.closest('.logo-card').classList.add('is-missing')" />
+            <div class="stage-fallback" aria-hidden="true">LULLAGRAVE<small>Frostlune</small></div>
           </div>
           <div class="logo-meta">
-            <h3>Dark</h3>
-            <p class="sub">Grave Soil 배경 &middot; 640 × 640</p>
-            <div class="btn-row">
-              <a class="btn" href="assets/lullagrave-frostlune-dark.png" download="lullagrave-frostlune-dark.png">PNG</a>
-              <a class="btn" href="assets/lullagrave-frostlune-dark.svg" download="lullagrave-frostlune-dark.svg">SVG</a>
-              <a class="btn" href="assets/lullagrave-frostlune-dark.jpg" download="lullagrave-frostlune-dark.jpg">640 JPG</a>
+            <div>
+              <div class="title">LULLAGRAVE · Frostlune, Dark</div>
+              <div class="sub">Grave Soil 배경 · 640 × 640</div>
+            </div>
+            <div class="btn-row dl-only">
+              <a class="btn" href="assets/lullagrave-frostlune-dark.png" download="LULLAGRAVE-Frostlune-logo-dark-640x640.png">PNG</a>
+              <a class="copy-btn" href="assets/lullagrave-frostlune-dark.svg" download="LULLAGRAVE-Frostlune-logo-dark.svg">SVG</a>
+              <a class="copy-btn" href="assets/lullagrave-frostlune-dark.jpg" download="LULLAGRAVE-Frostlune-logo-dark-640x640.jpg">JPG</a>
             </div>
           </div>
         </div>
 
         <div class="logo-card variant-light">
-          <div class="logo-stage light">
-            <img src="assets/lullagrave-frostlune-light.png" width="640" height="640"
-                 alt="LULLAGRAVE · Frostlune 통합 로고 — Moonmilk(#E9E6EE) 배경, 초승달 심볼과 워드마크" />
+          <div class="logo-stage stage-light">
+            <img src="assets/lullagrave-frostlune-light.jpg" width="640" height="640"
+                 alt="LULLAGRAVE · Frostlune 통합 로고, Light (Moonmilk 배경)"
+                 onerror="this.closest('.logo-card').classList.add('is-missing')" />
+            <div class="stage-fallback" aria-hidden="true">LULLAGRAVE<small>Frostlune</small></div>
           </div>
           <div class="logo-meta">
-            <h3>Light</h3>
-            <p class="sub">Moonmilk 배경 &middot; 640 × 640</p>
-            <div class="btn-row">
-              <a class="btn" href="assets/lullagrave-frostlune-light.png" download="lullagrave-frostlune-light.png">PNG</a>
-              <a class="btn" href="assets/lullagrave-frostlune-light.svg" download="lullagrave-frostlune-light.svg">SVG</a>
-              <a class="btn" href="assets/lullagrave-frostlune-light.jpg" download="lullagrave-frostlune-light.jpg">640 JPG</a>
+            <div>
+              <div class="title">LULLAGRAVE · Frostlune, Light</div>
+              <div class="sub">Moonmilk 배경 · 640 × 640</div>
+            </div>
+            <div class="btn-row dl-only">
+              <a class="btn" href="assets/lullagrave-frostlune-light.png" download="LULLAGRAVE-Frostlune-logo-light-640x640.png">PNG</a>
+              <a class="copy-btn" href="assets/lullagrave-frostlune-light.svg" download="LULLAGRAVE-Frostlune-logo-light.svg">SVG</a>
+              <a class="copy-btn" href="assets/lullagrave-frostlune-light.jpg" download="LULLAGRAVE-Frostlune-logo-light-640x640.jpg">JPG</a>
             </div>
           </div>
         </div>
       </div>
-      <p class="char-note">SVG는 텍스트가 편집 가능한 벡터 원본입니다. 실제 적용 전 Marcellus 기반 커스텀 레터링으로 다듬을 수 있습니다.</p>
+
+      <p class="note-line">PNG는 같은 아트워크의 무손실 640 × 640 파일이고, SVG는 텍스트가 편집 가능한 벡터 원본입니다. JPG는 미리보기와 같은 파일입니다.</p>
     </section>
 
-    <!-- 03 CHARACTERS -->
-    <section class="block" id="characters">
-      <div class="section-head">
-        <span class="sec-index">03</span>
-        <h2>Characters</h2>
-        <span class="sec-note">가상 보컬리스트 시안 5종</span>
-      </div>
-
-      <p class="lead">잠들지 못한 밤을 조용히 노래하는 사람. 청흑색 긴 머리와 회장미빛 눈, 검은 벨벳 하이넥 드레스, 안개색 시스루 소매와 베일 패널, 요람의 곡선으로 읽히는 초승달 장식.</p>
+    <!-- ===== Characters ===== -->
+    <section id="characters">
+      <h2>Characters</h2>
+      <p class="lede">가상 보컬리스트의 시안 5종입니다. 같은 인물을 다섯 가지 화풍으로 그렸으니, 쓰임에 맞게 골라 쓰시면 됩니다.</p>
 
       <div class="char-grid">
         <article class="char-card">
-          <figure><img src="assets/character-photoreal.jpg" alt="LULLAGRAVE 캐릭터 — 실사 모델(Photoreal) 버전" loading="lazy" /></figure>
+          <figure><img src="assets/character-photoreal.jpg" width="941" height="1672" loading="lazy"
+                       alt="LULLAGRAVE 캐릭터 — 실사 모델(Photoreal) 버전" /></figure>
           <div class="char-body">
             <span class="style-en">Photoreal</span>
-            <span class="style-kr">실사 모델</span>
+            <span class="style-ko">실사 모델</span>
             <p>실제 퍼포머의 질감과 절제된 달빛 조명. 프로필·프레스 이미지에 적합합니다.</p>
-            <a class="btn" href="assets/character-photoreal.jpg" download="lullagrave-character-photoreal.jpg">이미지 다운로드</a>
+            <a class="btn" href="assets/character-photoreal.jpg" download="LULLAGRAVE-character-photoreal.jpg">JPG 저장</a>
           </div>
         </article>
 
         <article class="char-card">
-          <figure><img src="assets/character-2.5d.jpg" alt="LULLAGRAVE 캐릭터 — 2.5D 버전" loading="lazy" /></figure>
+          <figure><img src="assets/character-2.5d.jpg" width="941" height="1672" loading="lazy"
+                       alt="LULLAGRAVE 캐릭터 — 2.5D 버전" /></figure>
           <div class="char-body">
             <span class="style-en">2.5D</span>
-            <span class="style-kr">입체 표현</span>
+            <span class="style-ko">입체 표현</span>
             <p>게임 시네마틱과 회화 사이의 입체 표현. 라이브 비주얼·모션 포스터에 적합합니다.</p>
-            <a class="btn" href="assets/character-2.5d.jpg" download="lullagrave-character-2.5d.jpg">이미지 다운로드</a>
+            <a class="btn" href="assets/character-2.5d.jpg" download="LULLAGRAVE-character-2.5d.jpg">JPG 저장</a>
           </div>
         </article>
 
         <article class="char-card">
-          <figure><img src="assets/character-anime.jpg" alt="LULLAGRAVE 캐릭터 — 애니메이션(Anime) 버전" loading="lazy" /></figure>
+          <figure><img src="assets/character-anime.jpg" width="941" height="1672" loading="lazy"
+                       alt="LULLAGRAVE 캐릭터 — 애니메이션(Anime) 버전" /></figure>
           <div class="char-body">
             <span class="style-en">Anime</span>
-            <span class="style-kr">애니메이션</span>
+            <span class="style-ko">애니메이션</span>
             <p>정교한 선화와 절제된 표정. 뮤직비디오 컷·가사 영상에 적합합니다.</p>
-            <a class="btn" href="assets/character-anime.jpg" download="lullagrave-character-anime.jpg">이미지 다운로드</a>
+            <a class="btn" href="assets/character-anime.jpg" download="LULLAGRAVE-character-anime.jpg">JPG 저장</a>
           </div>
         </article>
 
         <article class="char-card">
-          <figure><img src="assets/character-illustration.jpg" alt="LULLAGRAVE 캐릭터 — 일러스트(Illustration) 버전" loading="lazy" /></figure>
+          <figure><img src="assets/character-illustration.jpg" width="940" height="1672" loading="lazy"
+                       alt="LULLAGRAVE 캐릭터 — 일러스트(Illustration) 버전" /></figure>
           <div class="char-body">
             <span class="style-en">Illustration</span>
-            <span class="style-kr">일러스트</span>
+            <span class="style-ko">일러스트</span>
             <p>붓결과 종이 같은 질감의 아트북 스타일. 싱글 커버에 적합합니다.</p>
-            <a class="btn" href="assets/character-illustration.jpg" download="lullagrave-character-illustration.jpg">이미지 다운로드</a>
+            <a class="btn" href="assets/character-illustration.jpg" download="LULLAGRAVE-character-illustration.jpg">JPG 저장</a>
           </div>
         </article>
 
         <article class="char-card">
-          <figure><img src="assets/character-sd.jpg" alt="LULLAGRAVE 캐릭터 — SD(2.5등신) 버전" loading="lazy" /></figure>
+          <figure><img src="assets/character-sd.jpg" width="1173" height="1341" loading="lazy"
+                       alt="LULLAGRAVE 캐릭터 — SD(2.5등신) 버전" /></figure>
           <div class="char-body">
             <span class="style-en">SD</span>
-            <span class="style-kr">2.5등신</span>
+            <span class="style-ko">2.5등신</span>
             <p>약 2.5등신의 작은 비율. 굿즈·스티커·SNS 이모티콘에 적합합니다.</p>
-            <a class="btn" href="assets/character-sd.jpg" download="lullagrave-character-sd.jpg">이미지 다운로드</a>
+            <a class="btn" href="assets/character-sd.jpg" download="LULLAGRAVE-character-sd.jpg">JPG 저장</a>
           </div>
         </article>
       </div>
 
-      <p class="char-note">모든 버전은 같은 얼굴 비율·헤어 실루엣·복식·달 장식·색상을 유지합니다. 각 버전은 선·명암·비율만 바꾸고, SD는 머리 약 2.5개 높이의 몸 비율을 씁니다. 캐릭터 이름과 공식 설정은 확정 전 제안 상태입니다.</p>
+      <p class="note-line">다섯 버전 모두 같은 얼굴 비율·헤어 실루엣·복식·달 장식·색을 유지합니다. 캐릭터 이름과 공식 설정은 확정 전 제안 상태입니다.</p>
     </section>
 
-    <!-- 04 RELEASE -->
-    <section class="block" id="release">
-      <div class="section-head">
-        <span class="sec-index">04</span>
-        <h2>Release</h2>
-        <span class="sec-note">데뷔 싱글</span>
+    <!-- ===== Release ===== -->
+    <section id="release">
+      <h2>Debut Single</h2>
+
+      <div class="release-empty">
+        <h3>데뷔 싱글 준비 중</h3>
+        <p>발매일이 정해지면 이곳과 공식 채널에 먼저 알립니다.</p>
+        <p class="en" lang="en">The debut single is on its way. The date will be announced here first.</p>
       </div>
 
-      <div class="release-box">
-        <span class="tag">In preparation</span>
-        <p>The debut single is on its way. The date will be announced here first.</p>
-      </div>
+      <!--
+        발매 후 위 .release-empty 블록을 아래 내용으로 교체한다.
+        <div class="release">
+          <img src="assets/(곡명)-cover.png" alt="(곡명) 커버" width="640" height="640" />
+          <h3>«(곡명)»</h3>
+          <p>Out Now · YYYY.MM.DD</p>
+          <p>Genre: (장르) · Tempo: (BPM) · Length: (mm:ss)</p>
+          <p>ISRC: (ISRC)</p>
+          <p>Music &amp; Lyrics by Frostlune</p>
+          <a class="btn" href="(HyperFollow 링크)">Listen</a>
+        </div>
+      -->
     </section>
 
-    <!-- 05 CHANNELS -->
-    <section class="block" id="channels">
-      <div class="section-head">
-        <span class="sec-index">05</span>
-        <h2>Channels &amp; Contact</h2>
-        <span class="sec-note">공식 채널 4곳 준비 중</span>
-      </div>
+    <!-- ===== Channels & Contact ===== -->
+    <section id="channels">
+      <h2>Channels &amp; Contact</h2>
+      <p class="lede">공식 채널은 순서대로 열립니다. 아래 주소 외의 계정은 LULLAGRAVE와 관련이 없습니다.</p>
 
-      <div class="channel-grid">
-        <div class="channel-row">
-          <span class="name">Instagram</span>
-          <span class="handle">@lullagrave</span>
-          <span class="state">준비 중</span>
-        </div>
-        <div class="channel-row">
-          <span class="name">X</span>
-          <span class="handle">@lullagrave</span>
-          <span class="state">준비 중</span>
-        </div>
-        <div class="channel-row">
-          <span class="name">YouTube</span>
-          <span class="handle">@lullagrave</span>
-          <span class="state">준비 중</span>
-        </div>
-        <div class="channel-row">
-          <span class="name">TikTok</span>
-          <span class="handle">@lullagrave</span>
-          <span class="state">준비 중</span>
-        </div>
-      </div>
+      <!--
+        채널을 열면 해당 줄의 <span class="handle">준비 중</span>을
+        <a class="handle" href="(URL)" target="_blank" rel="noopener">@lullagrave</a> 로 바꾼다.
+      -->
+      <ul class="channel-list">
+        <li><span class="name">Spotify</span><span class="handle">준비 중</span></li>
+        <li><span class="name">YouTube Music</span><span class="handle">준비 중</span></li>
+        <li><span class="name">Instagram</span><span class="handle">준비 중</span></li>
+        <li><span class="name">X</span><span class="handle">준비 중</span></li>
+      </ul>
 
-      <div class="contact-card">
+      <div class="contact">
         <div>
-          <div class="addr">lullagrave@gmail.com</div>
-          <p class="desc">인터뷰, 기사, 사용 허락 문의는 이 주소로 보내 주세요. 영문과 국문 모두 가능합니다.</p>
+          <a class="mail" href="mailto:lullagrave@gmail.com">lullagrave@gmail.com</a>
+          <p class="note">인터뷰, 기사, 사용 허락 문의는 이 주소로 보내 주세요. 영문과 국문 모두 가능합니다.</p>
         </div>
-        <div class="btn-row">
-          <button class="btn" type="button" data-copy-text="lullagrave@gmail.com" aria-label="이메일 주소 복사">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 6 0 0 0-2 2v7.5A2.5 2.5 0 0 0 6.5 15"/></svg>
+        <div class="contact-actions">
+          <button class="copy-btn" type="button" data-copy-text="lullagrave@gmail.com" aria-label="이메일 주소 복사">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5.5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8v.7" /></svg>
             <span class="copy-label">주소 복사</span>
           </button>
-          <a class="btn btn-primary" href="mailto:lullagrave@gmail.com">메일 쓰기</a>
+          <a class="btn" href="mailto:lullagrave@gmail.com">메일 쓰기</a>
         </div>
       </div>
-
-      <p class="caution">공식 채널은 순서대로 열립니다. 아래 주소 외의 계정은 LULLAGRAVE와 관련이 없습니다.</p>
     </section>
 
-    <!-- 06 PALETTE & TYPE -->
-    <section class="block" id="palette">
-      <div class="section-head">
-        <span class="sec-index">06</span>
-        <h2>Palette &amp; Type</h2>
-        <span class="sec-note">색을 누르면 HEX 값이 복사됩니다.</span>
-      </div>
-
-      <p class="lead">두 배경 모두 차가운 보랏빛을 띠게 해서 &lsquo;식어감&rsquo;을 유지합니다. Wilted Rose는 전체 면적 10% 이하의 포인트로만 씁니다.</p>
+    <!-- ===== Palette & Type ===== -->
+    <section id="brand">
+      <h2>Palette &amp; Type</h2>
+      <p class="lede">색을 누르면 HEX 값이 복사됩니다. 두 배경 모두 차가운 보랏빛을 띠게 해 식어가는 느낌을 유지합니다.</p>
 
       <div class="palette">
-        <button class="swatch" type="button" data-copy-text="#1A1620" aria-label="#1A1620 복사">
+        <button class="swatch" type="button" data-copy-text="#1A1620" aria-label="Grave Soil #1A1620 복사">
           <span class="chip" style="background:#1A1620"></span>
-          <span class="p-name">Grave Soil</span>
-          <span class="p-hex">#1A1620</span>
-          <span class="p-role">무덤의 흙, 밤<br />다크 배경 · 라이트 본문</span>
+          <span class="sw-name">Grave Soil</span>
+          <span class="hex">#1A1620</span>
+          <span class="role">다크 배경, 라이트 본문</span>
         </button>
-        <button class="swatch" type="button" data-copy-text="#4A4852" aria-label="#4A4852 복사">
+        <button class="swatch" type="button" data-copy-text="#4A4852" aria-label="Headstone #4A4852 복사">
           <span class="chip" style="background:#4A4852"></span>
-          <span class="p-name">Headstone</span>
-          <span class="p-hex">#4A4852</span>
-          <span class="p-role">비석, 회색 돌<br />보조 텍스트 · 구분선</span>
+          <span class="sw-name">Headstone</span>
+          <span class="hex">#4A4852</span>
+          <span class="role">보조 텍스트, 구분선</span>
         </button>
-        <button class="swatch" type="button" data-copy-text="#E9E6EE" aria-label="#E9E6EE 복사">
+        <button class="swatch" type="button" data-copy-text="#E9E6EE" aria-label="Moonmilk #E9E6EE 복사">
           <span class="chip" style="background:#E9E6EE"></span>
-          <span class="p-name">Moonmilk</span>
-          <span class="p-hex">#E9E6EE</span>
-          <span class="p-role">달빛, 요람의 천<br />라이트 배경 · 다크 본문</span>
+          <span class="sw-name">Moonmilk</span>
+          <span class="hex">#E9E6EE</span>
+          <span class="role">라이트 배경, 다크 본문</span>
         </button>
-        <button class="swatch" type="button" data-copy-text="#9FB3C8" aria-label="#9FB3C8 복사">
+        <button class="swatch" type="button" data-copy-text="#9FB3C8" aria-label="Frost Veil #9FB3C8 복사">
           <span class="chip" style="background:#9FB3C8"></span>
-          <span class="p-name">Frost Veil</span>
-          <span class="p-hex">#9FB3C8</span>
-          <span class="p-role">서리, Frostlune<br />링크 · 레이블 표기</span>
+          <span class="sw-name">Frost Veil</span>
+          <span class="hex">#9FB3C8</span>
+          <span class="role">링크, 레이블 표기</span>
         </button>
-        <button class="swatch" type="button" data-copy-text="#8C4A5E" aria-label="#8C4A5E 복사">
+        <button class="swatch" type="button" data-copy-text="#8C4A5E" aria-label="Wilted Rose #8C4A5E 복사">
           <span class="chip" style="background:#8C4A5E"></span>
-          <span class="p-name">Wilted Rose</span>
-          <span class="p-hex">#8C4A5E</span>
-          <span class="p-role">시든 장미, 애도<br />포인트 · 버튼 · 면적 10% 이하</span>
+          <span class="sw-name">Wilted Rose</span>
+          <span class="hex">#8C4A5E</span>
+          <span class="role">포인트, 면적 10% 이하</span>
         </button>
       </div>
 
-      <div class="type-spec">
-        <div class="type-row">
-          <span class="type-sample">LULLAGRAVE</span>
-          <span class="type-desc"><strong>Marcellus 400</strong> — 밴드명, 섹션 제목, 곡 제목. 밴드명은 자간 0.2em 이상, 제목은 0.16em 이상.</span>
+      <div class="spec-grid">
+        <div>
+          <h3>Typography</h3>
+          <div class="type-row">
+            <span style="font-family:var(--display);font-size:28px;letter-spacing:0.16em">LULLAGRAVE</span>
+            <span class="meta">Marcellus 400 · 밴드명, 제목 · 자간 0.16em 이상</span>
+          </div>
+          <div class="type-row">
+            <span style="font-family:var(--display);font-size:22px">Debut Single</span>
+            <span class="meta">Marcellus 400 · 섹션 제목</span>
+          </div>
+          <div class="type-row">
+            <span>Songs that rock you to sleep. 본문 텍스트.</span>
+            <span class="meta">Jost 400 · 본문 16px · 행간 1.65</span>
+          </div>
         </div>
-        <div class="type-row">
-          <span class="type-sample sans">본문 16px · 행간 1.65 예시 문장입니다.</span>
-          <span class="type-desc"><strong>Jost 300 / 400 / 500</strong> — 본문 16px, 행간 1.65. 설명·크레딧·버튼에 씁니다.</span>
+
+        <div>
+          <h3>Logo usage</h3>
+          <ul class="rule-list">
+            <li><strong>Dark 로고</strong>는 Grave Soil(#1A1620)에, <strong>Light 로고</strong>는 Moonmilk(#E9E6EE)에만 놓습니다.</li>
+            <li>로고 높이의 1/4 이상 여백을 비웁니다.</li>
+            <li>최소 크기는 디지털 가로 120px, 인쇄 30mm입니다.</li>
+            <li>비율 변경, 회전, 색 변경, 그림자나 글로우 추가를 하지 않습니다.</li>
+            <li>복잡한 사진 위에는 얹지 않고, 단색 배경 위에서만 씁니다.</li>
+          </ul>
         </div>
       </div>
-
-      <h3 style="font-family:var(--serif);font-weight:400;font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;">Logo Rules</h3>
-      <ol class="rules">
-        <li>Dark 로고는 Grave Soil(#1A1620)에, Light 로고는 Moonmilk(#E9E6EE)에만 놓습니다.</li>
-        <li>로고 높이의 1/4 이상 여백을 비웁니다.</li>
-        <li>최소 크기는 디지털 가로 120px, 인쇄 30mm입니다.</li>
-        <li>비율 변경, 회전, 색 변경, 그림자나 글로우 추가를 하지 않습니다.</li>
-        <li>복잡한 사진 위에는 얹지 않고, 단색 배경 위에서만 씁니다.</li>
-      </ol>
     </section>
 
     <footer>
-      <span>&copy; 2026 Frostlune. LULLAGRAVE의 로고, 아트워크, 음원 권리는 Frostlune에 있습니다.</span>
-      <span class="right">Updated 2026.12.02 &middot; <a href="mailto:lullagrave@gmail.com">lullagrave@gmail.com</a></span>
+      <span>© 2026 Frostlune. LULLAGRAVE의 로고, 아트워크, 음원 권리는 Frostlune에 있습니다.</span>
+      <span>Updated 2026.12.02 · <a href="mailto:lullagrave@gmail.com">lullagrave@gmail.com</a></span>
     </footer>
   </div>
 
-  <!-- 복사용 원문 (화면에 보이지 않음) -->
-  <div id="bio-en-src" hidden>LULLAGRAVE is the English-language vocal project of Frostlune.
-
-The name joins lullaby and grave. Heard once, it is a song that rocks you to sleep; heard to the end, it stops at the graveside. That double hearing is the whole of the project.
-
-The music keeps its voice low and close — a single line of music box, slow synth air, and a vocal that never rises to a shout. Nothing is decorated with crosses, blood or raised stone. What is left is a quiet room, cooling moonlight, and the sense of someone staying beside you until you fall asleep.
-
-LULLAGRAVE is an independent act under Frostlune, the label and production house behind AEBRYTS. The two share a colour system and a way of building artwork, and speak in different languages: AEBRYTS in Japanese, LULLAGRAVE in English.
-
-The debut single is in preparation. Its date will be announced here first.</div>
-
-  <div id="bio-ko-src" hidden>LULLAGRAVE는 Frostlune의 영어 보컬 프로젝트입니다.
-
-이름은 lullaby(자장가)와 grave(무덤)를 합친 조어입니다. 한 번 들으면 잠들게 하는 노래이고, 끝까지 들으면 무덤가에서 멈추는 노래 — 그 이중의 청취가 이 프로젝트의 전부입니다.
-
-목소리는 낮고 가깝게 붙어 있습니다. 오르골의 단선율과 느리게 깔리는 신스, 소리치지 않는 보컬. 십자가도, 피도, 높이 세운 묘비도 없습니다. 남는 것은 조용한 방과 식어가는 달빛, 그리고 잠들 때까지 곁에 머무는 사람의 감각입니다.
-
-LULLAGRAVE는 AEBRYTS의 레이블이자 프로덕션 하우스인 Frostlune 산하의 독립 프로젝트입니다. 두 프로젝트는 색 체계와 아트워크 제작 방식을 공유하고, 언어만 다릅니다. AEBRYTS는 일본어, LULLAGRAVE는 영어입니다.
-
-데뷔 싱글은 준비 중입니다. 발매일은 이 페이지에서 가장 먼저 공개됩니다.</div>
-
   <script>
-    var MODE_KEY = 'lullagrave_mode';
-    var LOGO_CAPTIONS = {
+    var THEME_KEY = 'lullagrave_theme';
+    var CAPTIONS = {
       dark: '아티스트와 레이블 통합 로고, Dark와 Light 2종입니다.',
       light: '아티스트와 레이블 통합 로고, Dark와 Light 2종입니다.',
-      parallel: 'Dark · Light 두 배경을 나란히 비교 중입니다.'
+      parallel: 'Dark와 Light 로고를 나란히 비교하는 중입니다.'
     };
 
     function setMode(mode) {
       var html = document.documentElement;
-      var body = document.body;
       var theme = mode === 'light' ? 'light' : 'dark';
 
       html.setAttribute('data-theme', theme);
-      body.classList.toggle('is-parallel', mode === 'parallel');
+      document.body.classList.toggle('is-parallel', mode === 'parallel');
 
-      try { localStorage.setItem(MODE_KEY, mode); } catch (e) {}
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
 
       ['light', 'dark', 'parallel'].forEach(function (m) {
         var btn = document.getElementById('btn-' + m);
@@ -1164,18 +951,27 @@ LULLAGRAVE는 AEBRYTS의 레이블이자 프로덕션 하우스인 Frostlune 산
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
 
-      var cap = document.getElementById('logo-caption');
-      if (cap) cap.textContent = LOGO_CAPTIONS[mode];
+      var caption = document.getElementById('mode-caption');
+      if (caption) caption.textContent = CAPTIONS[mode];
     }
 
     (function initMode() {
       var saved = 'dark';
-      try { saved = localStorage.getItem(MODE_KEY) || 'dark'; } catch (e) {}
-      if (saved !== 'light' && saved !== 'parallel') saved = 'dark';
-      setMode(saved);
+      try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+      setMode(saved === 'light' ? 'light' : 'dark');
     })();
 
-    /* 복사: 클립보드 API → 실패하면 execCommand 폴백 */
+    /* 이미지가 스크립트보다 먼저 실패한 경우도 대체 표시 */
+    (function checkLogos() {
+      var imgs = document.querySelectorAll('.logo-stage img');
+      Array.prototype.forEach.call(imgs, function (img) {
+        if (img.complete && img.naturalWidth === 0) {
+          img.closest('.logo-card').classList.add('is-missing');
+        }
+      });
+    })();
+
+    /* 복사: Clipboard API, 실패하면 execCommand 폴백 */
     (function initCopies() {
       function legacyCopy(text) {
         var ta = document.createElement('textarea');
@@ -1205,28 +1001,26 @@ LULLAGRAVE는 AEBRYTS의 레이블이자 프로덕션 하우스인 Frostlune 산
       var buttons = document.querySelectorAll('[data-copy], [data-copy-text]');
       Array.prototype.forEach.call(buttons, function (btn) {
         var label = btn.querySelector('.copy-label');
-        var hexEl = btn.querySelector('.p-hex');
+        var hex = btn.querySelector('.hex');
         var idleLabel = label ? label.textContent : null;
-        var idleHex = hexEl ? hexEl.textContent : null;
+        var idleHex = hex ? hex.textContent : null;
         var timer = null;
 
         btn.addEventListener('click', function () {
           var selector = btn.getAttribute('data-copy');
           var target = selector ? document.querySelector(selector) : null;
-          var text = target
-            ? (target.textContent || '')
-            : (btn.getAttribute('data-copy-text') || '');
-          text = text.replace(/^\s+|\s+$/g, '');
+          var text = target ? (target.textContent || '') : (btn.getAttribute('data-copy-text') || '');
+          text = text.trim();
 
           function flash(ok) {
             btn.classList.toggle('done', ok);
-            if (label) label.textContent = ok ? '복사됨 ✓' : '직접 복사해 주세요';
-            if (hexEl) hexEl.textContent = ok ? '복사됨 ✓' : idleHex;
+            if (label) label.textContent = ok ? '복사됨' : '직접 복사해 주세요';
+            if (hex) hex.textContent = ok ? '복사됨' : idleHex;
             clearTimeout(timer);
             timer = setTimeout(function () {
               btn.classList.remove('done');
               if (label) label.textContent = idleLabel;
-              if (hexEl) hexEl.textContent = idleHex;
+              if (hex) hex.textContent = idleHex;
             }, 1800);
           }
 
