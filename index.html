@@ -50,6 +50,7 @@
       --surface-2: rgba(233, 230, 238, 0.06);
       --pill: rgba(233, 230, 238, 0.06);
       --rose-text: #C08D9C;
+      --frost-text: #A9BCCE;
       --halo: radial-gradient(120% 55% at 50% -8%, rgba(159, 179, 200, 0.13), rgba(159, 179, 200, 0) 62%);
       --stage-dark: #1A1620;
       --stage-light: #E9E6EE;
@@ -67,6 +68,7 @@
       --surface-2: rgba(26, 22, 32, 0.05);
       --pill: rgba(26, 22, 32, 0.05);
       --rose-text: #8C4A5E;
+      --frost-text: #5C7A95;
       --halo: radial-gradient(120% 55% at 50% -8%, rgba(140, 74, 94, 0.10), rgba(140, 74, 94, 0) 62%);
       --stage-dark: #1A1620;
       --stage-light: #E9E6EE;
@@ -93,7 +95,7 @@
 
     ::selection { background: rgba(140, 74, 94, 0.35); }
 
-    a { color: var(--frost); text-decoration: none; }
+    a { color: var(--frost-text); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .container {
@@ -158,7 +160,7 @@
     .pron {
       font-size: 14px;
       letter-spacing: 0.12em;
-      color: var(--frost);
+      color: var(--frost-text);
       margin-bottom: 30px;
       font-weight: 300;
     }
@@ -223,7 +225,7 @@
       transition: color 0.2s ease;
     }
 
-    nav.quick-nav a:hover { color: var(--frost); text-decoration: none; }
+    nav.quick-nav a:hover { color: var(--frost-text); text-decoration: none; }
 
     /* ---------- sections ---------- */
     section.block { padding: 78px 0 0; scroll-margin-top: 24px; }
@@ -242,7 +244,7 @@
       font-family: var(--serif);
       font-size: 12px;
       letter-spacing: 0.18em;
-      color: var(--frost);
+      color: var(--frost-text);
     }
 
     .section-head h2 {
@@ -295,7 +297,7 @@
       font-size: 12px;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--frost);
+      color: var(--frost-text);
     }
 
     .bio-body p { margin-bottom: 14px; font-size: 15.5px; }
@@ -524,7 +526,7 @@
 
     .char-body .style-kr {
       font-size: 12.5px;
-      color: var(--frost);
+      color: var(--frost-text);
       margin-bottom: 8px;
       letter-spacing: 0.04em;
     }
@@ -595,7 +597,7 @@
       letter-spacing: 0.08em;
     }
 
-    .channel-row .handle { font-size: 13px; color: var(--frost); }
+    .channel-row .handle { font-size: 13px; color: var(--frost-text); }
 
     .channel-row .state {
       font-size: 11.5px;
@@ -741,7 +743,7 @@
       font-family: var(--serif);
       font-size: 11.5px;
       letter-spacing: 0.14em;
-      color: var(--frost);
+      color: var(--frost-text);
       padding-top: 4px;
       flex: none;
     }
