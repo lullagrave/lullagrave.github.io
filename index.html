@@ -576,16 +576,15 @@
     /* ---------- channels ---------- */
     .channel-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0;
+      grid-template-columns: 1fr;
       border-top: 1px solid var(--line-soft);
     }
 
     .channel-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 170px 1fr auto;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       padding: 18px 2px;
       border-bottom: 1px solid var(--line-soft);
     }
@@ -603,6 +602,12 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--dim);
+      justify-self: end;
+    }
+
+    @media (max-width: 560px) {
+      .channel-row { grid-template-columns: 1fr auto; row-gap: 2px; }
+      .channel-row .handle { grid-column: 1 / -1; }
     }
 
     .contact-card {
