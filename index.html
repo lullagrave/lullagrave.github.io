@@ -14,8 +14,8 @@
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:image" content="https://lullagrave.github.io/assets/lullagrave-frostlune-dark.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="640" />
-  <meta property="og:image:height" content="640" />
+  <meta property="og:image:width" content="1206" />
+  <meta property="og:image:height" content="947" />
   <meta property="og:image:alt" content="LULLAGRAVE — 초승달 크레스트 로고 (다크)" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="LULLAGRAVE · Frostlune — Electronic Press Kit" />
@@ -24,7 +24,7 @@
   <meta name="twitter:image:alt" content="LULLAGRAVE — 초승달 크레스트 로고 (다크)" />
   <!-- 파비콘: 통합 로고(초승달 심볼)를 그대로 쓴다 -->
   <link rel="icon" type="image/svg+xml" href="assets/lullagrave-frostlune-dark.svg" />
-  <link rel="icon" type="image/png" sizes="640x640" href="assets/lullagrave-frostlune-dark.png" />
+  <link rel="icon" type="image/png" sizes="1206x947" href="assets/lullagrave-frostlune-dark.png" />
   <link rel="apple-touch-icon" href="assets/lullagrave-frostlune-dark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -348,7 +348,7 @@
     body.is-parallel .logo-card.variant-light { display: flex; }
 
     .logo-stage {
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 1206 / 947;
       border-radius: 4px;
       border: 1px solid var(--line);
       display: flex;
@@ -357,8 +357,9 @@
       overflow: hidden;
     }
 
-    .stage-dark { background: var(--soil); color: var(--moon); }
-    .stage-light { background: var(--moon); color: var(--soil); }
+    /* 스테이지 배경은 로고 파일 자체의 배경색과 정확히 맞춘다(이음새 방지) */
+    .stage-dark { background: #1A1620; color: var(--moon); }
+    .stage-light { background: #EAEBF2; color: var(--soil); }
 
     .logo-stage img { width: 100%; height: 100%; object-fit: contain; }
 
@@ -775,7 +776,7 @@
       <div class="logo-grid">
         <div class="logo-card variant-dark">
           <div class="logo-stage stage-dark">
-            <img src="assets/lullagrave-frostlune-dark.jpg" width="640" height="640"
+            <img src="assets/lullagrave-frostlune-dark.jpg" width="1206" height="947"
                  alt="LULLAGRAVE · Frostlune 통합 로고, Dark (Grave Soil 배경)"
                  onerror="this.closest('.logo-card').classList.add('is-missing')" />
             <div class="stage-fallback" aria-hidden="true">LULLAGRAVE<small>Frostlune</small></div>
@@ -783,38 +784,38 @@
           <div class="logo-meta">
             <div>
               <div class="title">LULLAGRAVE · Frostlune, Dark</div>
-              <div class="sub">Grave Soil 배경 · 640 × 640</div>
+              <div class="sub">Grave Soil 배경 · 1206 × 947</div>
             </div>
             <div class="btn-row dl-only">
-              <a class="btn" href="assets/lullagrave-frostlune-dark.png" download="LULLAGRAVE-Frostlune-logo-dark-640x640.png">PNG</a>
+              <a class="btn" href="assets/lullagrave-frostlune-dark.png" download="LULLAGRAVE-Frostlune-logo-dark-1206x947.png">PNG</a>
               <a class="copy-btn" href="assets/lullagrave-frostlune-dark.svg" download="LULLAGRAVE-Frostlune-logo-dark.svg">SVG</a>
-              <a class="copy-btn" href="assets/lullagrave-frostlune-dark.jpg" download="LULLAGRAVE-Frostlune-logo-dark-640x640.jpg">JPG</a>
+              <a class="copy-btn" href="assets/lullagrave-frostlune-dark.jpg" download="LULLAGRAVE-Frostlune-logo-dark-1206x947.jpg">JPG</a>
             </div>
           </div>
         </div>
 
         <div class="logo-card variant-light">
           <div class="logo-stage stage-light">
-            <img src="assets/lullagrave-frostlune-light.jpg" width="640" height="640"
-                 alt="LULLAGRAVE · Frostlune 통합 로고, Light (Moonmilk 배경)"
+            <img src="assets/lullagrave-frostlune-light.jpg" width="1206" height="947"
+                 alt="LULLAGRAVE · Frostlune 통합 로고, Light (라이트 배경 #EAEBF2)"
                  onerror="this.closest('.logo-card').classList.add('is-missing')" />
             <div class="stage-fallback" aria-hidden="true">LULLAGRAVE<small>Frostlune</small></div>
           </div>
           <div class="logo-meta">
             <div>
               <div class="title">LULLAGRAVE · Frostlune, Light</div>
-              <div class="sub">Moonmilk 배경 · 640 × 640</div>
+              <div class="sub">라이트 배경(#EAEBF2) · 1206 × 947</div>
             </div>
             <div class="btn-row dl-only">
-              <a class="btn" href="assets/lullagrave-frostlune-light.png" download="LULLAGRAVE-Frostlune-logo-light-640x640.png">PNG</a>
+              <a class="btn" href="assets/lullagrave-frostlune-light.png" download="LULLAGRAVE-Frostlune-logo-light-1206x947.png">PNG</a>
               <a class="copy-btn" href="assets/lullagrave-frostlune-light.svg" download="LULLAGRAVE-Frostlune-logo-light.svg">SVG</a>
-              <a class="copy-btn" href="assets/lullagrave-frostlune-light.jpg" download="LULLAGRAVE-Frostlune-logo-light-640x640.jpg">JPG</a>
+              <a class="copy-btn" href="assets/lullagrave-frostlune-light.jpg" download="LULLAGRAVE-Frostlune-logo-light-1206x947.jpg">JPG</a>
             </div>
           </div>
         </div>
       </div>
 
-      <p class="note-line">PNG는 같은 아트워크의 무손실 640 × 640 파일이고, SVG는 텍스트가 편집 가능한 벡터 원본입니다. JPG는 미리보기와 같은 파일입니다.</p>
+      <p class="note-line">PNG는 같은 아트워크의 무손실 1206 × 947 파일이고, SVG는 텍스트가 편집 가능한 벡터 원본입니다. JPG는 미리보기와 같은 파일입니다.</p>
     </section>
 
     <!-- ===== Characters ===== -->
@@ -1008,7 +1009,7 @@
         <div>
           <h3>Logo usage</h3>
           <ul class="rule-list">
-            <li><strong>Dark 로고</strong>는 Grave Soil(#1A1620)에, <strong>Light 로고</strong>는 Moonmilk(#E9E6EE)에만 놓습니다.</li>
+            <li><strong>Dark 로고</strong>는 Grave Soil(#1A1620)에, <strong>Light 로고</strong>는 밝은 배경(#EAEBF2 또는 Moonmilk)에만 놓습니다.</li>
             <li>로고 높이의 1/4 이상 여백을 비웁니다.</li>
             <li>최소 크기는 디지털 가로 120px, 인쇄 30mm입니다.</li>
             <li>비율 변경, 회전, 색 변경, 그림자나 글로우 추가를 하지 않습니다.</li>
