@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="LULLAGRAVE · Frostlune 공식 EPK — 영어 보컬 프로젝트 LULLAGRAVE의 소개, 로고와 포토리얼 인물사진·캐릭터 시안 5종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
+  <meta name="description" content="LULLAGRAVE · Frostlune 공식 EPK — 고딕 다크 신스웨이브·에테리얼 다크신스(148 BPM) 영어 보컬 프로젝트. 사운드 아카이브 로어, 로고 2종, 포토리얼 인물사진과 캐릭터 시안 5종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
   <title>LULLAGRAVE · Frostlune — Electronic Press Kit</title>
   <!-- Open Graph / Twitter Card: 링크 공유 시 초승달 크레스트 로고가 썸네일로 뜬다 -->
   <meta property="og:title" content="LULLAGRAVE · Frostlune — Electronic Press Kit" />
-  <meta property="og:description" content="LULLAGRAVE · Frostlune 공식 EPK — 영어 보컬 프로젝트 LULLAGRAVE의 소개, 로고와 포토리얼 인물사진·캐릭터 시안 5종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
+  <meta property="og:description" content="LULLAGRAVE · Frostlune 공식 EPK — 고딕 다크 신스웨이브·에테리얼 다크신스(148 BPM) 영어 보컬 프로젝트. 사운드 아카이브 로어, 로고 2종, 포토리얼 인물사진과 캐릭터 시안 5종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lullagrave.github.io/" />
   <meta property="og:site_name" content="LULLAGRAVE" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="LULLAGRAVE — 초승달 크레스트 로고 (다크)" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LULLAGRAVE · Frostlune — Electronic Press Kit" />
-  <meta name="twitter:description" content="LULLAGRAVE · Frostlune 공식 EPK — 영어 보컬 프로젝트 LULLAGRAVE의 소개, 로고와 포토리얼 인물사진·캐릭터 시안 5종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
+  <meta name="twitter:description" content="LULLAGRAVE · Frostlune 공식 EPK — 고딕 다크 신스웨이브·에테리얼 다크신스(148 BPM) 영어 보컬 프로젝트. 사운드 아카이브 로어, 로고 2종, 포토리얼 인물사진과 캐릭터 시안 5종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
   <meta name="twitter:image" content="https://lullagrave.github.io/assets/lullagrave-frostlune-dark.jpg" />
   <meta name="twitter:image:alt" content="LULLAGRAVE — 초승달 크레스트 로고 (다크)" />
   <!-- 파비콘: 통합 로고(초승달 심볼)를 그대로 쓴다 -->
@@ -215,6 +215,24 @@
       max-width: 34em;
     }
 
+    /* 장르·템포 한 줄: 히어로 아래 조용한 메타 정보 */
+    .hero-facts {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      list-style: none;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-facts li + li::before {
+      content: "·";
+      margin-right: 14px;
+    }
+
     /* ---------- Nav ---------- */
     .quick-nav {
       display: flex;
@@ -315,6 +333,9 @@
     }
 
     .bio-text { max-width: 36em; }
+
+    .spec-list { margin-top: 26px; }
+    .spec-list .handle { color: var(--muted); font-size: 15px; }
 
     .label-card {
       margin-top: 8px;
@@ -720,11 +741,18 @@
       <h1 class="wordmark" aria-label="LULLAGRAVE"><span class="lulla" aria-hidden="true">LULLA</span><span class="grave" aria-hidden="true">GRAVE</span></h1>
       <p class="pron">/ˈlʌl.ə.ɡreɪv/ &nbsp;lullaby + grave</p>
       <p class="tagline" lang="en">Songs that rock you to sleep, and keep you there.</p>
-      <p class="tagline-ko">자장가로 들리다가 무덤가에서 끝나는 노래. Frostlune 레이블의 영어 보컬 프로젝트입니다.</p>
+      <p class="tagline-ko">어둠과 몽환, 차가운 전자음과 고딕 미학이 교차하는 사운드 아카이브. 자장가로 들리다가 무덤가에서 끝나는 노래.</p>
+      <ul class="hero-facts" aria-label="장르와 템포">
+        <li>Gothic Dark Synth-wave</li>
+        <li>Ethereal Darksynth</li>
+        <li>148 BPM</li>
+        <li>English Vocal</li>
+      </ul>
     </header>
 
     <nav class="quick-nav" aria-label="섹션 이동">
       <a href="#bio">Bio</a>
+      <a href="#lore">Lore</a>
       <a href="#logos">Logos</a>
       <a href="#characters">Characters</a>
       <a href="#release">Release</a>
@@ -746,7 +774,7 @@
               <span class="copy-label">Copy</span>
             </button>
           </div>
-          <p class="bio-text" id="bio-en" lang="en">LULLAGRAVE is an English-language vocal project whose songs begin like lullabies and end at the graveside. Hushed, sinking vocals drift over cold, dreamlike synths, tracing the short distance between a song that puts you to sleep and a place where you stay asleep. LULLAGRAVE is produced by Frostlune, the label behind its sister project AEBRYTS.</p>
+          <p class="bio-text" id="bio-en" lang="en">LULLAGRAVE is an English-language vocal project on the Frostlune label, built on gothic dark synth-wave and ethereal darksynth at a relentless 148 BPM. Detuned music boxes, a formant-filtered soprano synth, industrial breakbeats and a distorted synth-cello are arranged into a sonic archive where gothic melancholy collides with ethereal textures — songs that rock you to sleep, and keep you there.</p>
         </div>
 
         <div class="bio-lang">
@@ -757,14 +785,52 @@
               <span class="copy-label">복사</span>
             </button>
           </div>
-          <p class="bio-text" id="bio-ko" lang="ko">LULLAGRAVE는 자장가처럼 부드럽게 시작해 끝내 무덤가에 닿는 노래를 부르는 영어 보컬 프로젝트입니다. 차갑고 몽환적인 신스 위로 속삭이듯 가라앉는 목소리를 얹어, 잠들게 하는 노래와 영원히 잠드는 자리 사이의 짧은 거리를 그립니다. 자매 프로젝트 AEBRYTS와 함께 레이블 Frostlune이 프로듀싱합니다.</p>
+          <p class="bio-text" id="bio-ko" lang="ko">LULLAGRAVE는 Frostlune 레이블의 영어 보컬 프로젝트입니다. 고딕 다크 신스웨이브와 에테리얼 다크신스를 축으로 148 BPM의 심장 박동을 얹고, 디튠된 오르골과 포먼트 필터를 거친 소프라노 신스, 인더스트리얼 브레이크비트, 일그러진 신스 첼로를 겹쳐 어둠과 몽환의 사운드 아카이브를 만듭니다. 자장가로 들리다가 무덤가에서 끝나는 노래입니다.</p>
         </div>
       </div>
+
+      <ul class="channel-list spec-list" aria-label="프로필">
+        <li><span class="name">Genre</span><span class="handle">Gothic Dark Synth-wave / Ethereal Darksynth</span></li>
+        <li><span class="name">Tempo</span><span class="handle">148 BPM</span></li>
+        <li><span class="name">Soundscape</span><span class="handle">Detuned Music Box · Formant-Filtered Soprano Synth · Industrial Breakbeats · Distorted Synth-Cello</span></li>
+        <li><span class="name">Vocal</span><span class="handle">English</span></li>
+        <li><span class="name">Label</span><span class="handle">Frostlune</span></li>
+      </ul>
 
       <div class="label-card">
         <h3>Frostlune</h3>
         <p>LULLAGRAVE와 AEBRYTS의 레이블이자 프로덕션 하우스. 작사, 작곡, 프로듀싱부터 로고와 아트워크까지 직접 설계합니다.</p>
         <p><a href="https://aebryts.github.io/" target="_blank" rel="noopener">자매 프로젝트 AEBRYTS 보기</a></p>
+      </div>
+    </section>
+
+    <!-- ===== Lore ===== -->
+    <section id="lore">
+      <h2>Lore</h2>
+      <p class="lede">첫 싱글의 세계관 문안입니다. 영상 설명과 프레스 자료에 같은 문장을 씁니다.</p>
+
+      <div class="bio-grid">
+        <div class="bio-lang">
+          <div class="bio-lang-head">
+            <span class="lang">한국어</span>
+            <button class="copy-btn" type="button" data-copy="#lore-ko" aria-label="국문 로어 복사">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5.5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8v.7" /></svg>
+              <span class="copy-label">복사</span>
+            </button>
+          </div>
+          <p class="bio-text" id="lore-ko" lang="ko">끝없는 밤이 계속되는 잿빛 폐허의 경계선, 그곳에서 LULLAGRAVE가 보내는 기묘한 주파수가 수신됩니다. 유리관처럼 차가운 신스 패드 위로 148 BPM의 심장 박동이 몰아치고, 포먼트 필터를 거쳐 변조된 소프라노의 목소리가 유령처럼 공기를 가릅니다. 차가운 기계음 사이로 불쑥 튀어나오는 광기 어린 오르골 아르페지오는 부서진 시계의 마지막 기억을 되감고, 처절하게 일그러진 신스 첼로는 닿을 수 없는 세계를 향해 울부짖습니다.</p>
+        </div>
+
+        <div class="bio-lang">
+          <div class="bio-lang-head">
+            <span class="lang">English</span>
+            <button class="copy-btn" type="button" data-copy="#lore-en" aria-label="영문 로어 복사">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5.5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8v.7" /></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <p class="bio-text" id="lore-en" lang="en">On the edge of an ashen ruin where the night never ends, a strange frequency from LULLAGRAVE is intercepted. A relentless 148 BPM pulse drives beneath cold, glassy synth pads, while formant-filtered soprano lines cut through the air like ghostly echoes. Amidst the mechanical precision of industrial breakbeats, manic detuned music box arpeggios rewind the last memories of a broken clock—culminating in a weeping, distorted synth-cello solo crying out toward an unreachable world.</p>
+        </div>
       </div>
     </section>
 
@@ -902,8 +968,8 @@
 
       <div class="release-empty">
         <h3>데뷔 싱글 준비 중</h3>
-        <p>발매일이 정해지면 이곳과 공식 채널에 먼저 알립니다.</p>
-        <p class="en" lang="en">The debut single is on its way. The date will be announced here first.</p>
+        <p>고딕 다크 신스웨이브 · 에테리얼 다크신스, 148 BPM. 발매일이 정해지면 이곳과 공식 채널에 먼저 알립니다.</p>
+        <p class="en" lang="en">Gothic dark synth-wave and ethereal darksynth at 148 BPM. The release date will be announced here first.</p>
       </div>
 
       <!--
@@ -1021,7 +1087,7 @@
 
     <footer>
       <span>© 2026 Frostlune. LULLAGRAVE의 로고, 아트워크, 음원 권리는 Frostlune에 있습니다.</span>
-      <span>Updated 2026.12.02 · <a href="mailto:lullagrave@gmail.com">lullagrave@gmail.com</a></span>
+      <span>Updated 2026.12.03 · <a href="mailto:lullagrave@gmail.com">lullagrave@gmail.com</a></span>
     </footer>
   </div>
 
