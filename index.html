@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="LULLAGRAVE · Frostlune 공식 EPK — 고딕 다크 신스웨이브·에테리얼 다크신스(148 BPM) 영어 보컬 프로젝트. 사운드 아카이브 로어, 로고 2종, 포토리얼 인물사진과 캐릭터 시안 5종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
+  <meta name="description" content="LULLAGRAVE · Frostlune 공식 EPK — 고딕 다크 신스웨이브·에테리얼 다크신스(148 BPM) 영어 보컬 프로젝트. 사운드 아카이브 로어, 로고 2종, 공식 캐릭터 레퍼런스 시트와 스테이지·보컬·신스 첼로 비주얼 4종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
   <title>LULLAGRAVE · Frostlune — Electronic Press Kit</title>
   <!-- Open Graph / Twitter Card: 링크 공유 시 초승달 크레스트 로고가 썸네일로 뜬다 -->
   <meta property="og:title" content="LULLAGRAVE · Frostlune — Electronic Press Kit" />
-  <meta property="og:description" content="LULLAGRAVE · Frostlune 공식 EPK — 고딕 다크 신스웨이브·에테리얼 다크신스(148 BPM) 영어 보컬 프로젝트. 사운드 아카이브 로어, 로고 2종, 포토리얼 인물사진과 캐릭터 시안 5종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
+  <meta property="og:description" content="LULLAGRAVE · Frostlune 공식 EPK — 고딕 다크 신스웨이브·에테리얼 다크신스(148 BPM) 영어 보컬 프로젝트. 사운드 아카이브 로어, 로고 2종, 공식 캐릭터 레퍼런스 시트와 스테이지·보컬·신스 첼로 비주얼 4종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lullagrave.github.io/" />
   <meta property="og:site_name" content="LULLAGRAVE" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="LULLAGRAVE — 초승달 크레스트 로고 (다크)" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LULLAGRAVE · Frostlune — Electronic Press Kit" />
-  <meta name="twitter:description" content="LULLAGRAVE · Frostlune 공식 EPK — 고딕 다크 신스웨이브·에테리얼 다크신스(148 BPM) 영어 보컬 프로젝트. 사운드 아카이브 로어, 로고 2종, 포토리얼 인물사진과 캐릭터 시안 5종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
+  <meta name="twitter:description" content="LULLAGRAVE · Frostlune 공식 EPK — 고딕 다크 신스웨이브·에테리얼 다크신스(148 BPM) 영어 보컬 프로젝트. 사운드 아카이브 로어, 로고 2종, 공식 캐릭터 레퍼런스 시트와 스테이지·보컬·신스 첼로 비주얼 4종, 데뷔 싱글 소식, 공식 채널과 연락처, 컬러·타이포그래피 가이드." />
   <meta name="twitter:image" content="https://lullagrave.github.io/assets/lullagrave-frostlune-dark.jpg" />
   <meta name="twitter:image:alt" content="LULLAGRAVE — 초승달 크레스트 로고 (다크)" />
   <!-- 파비콘: 통합 로고(초승달 심볼)를 그대로 쓴다 -->
@@ -434,75 +434,15 @@
       max-width: 46em;
     }
 
-    /* ---------- Characters ---------- */
-    /* 포토리얼 인물사진: 다섯 스타일 그리드 위에 단독 카드로 크게 */
-    .char-lead {
+    /* ---------- Characters & Visuals ---------- */
+    .visual-grid {
       margin-top: 28px;
       display: grid;
-      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
-      align-items: stretch;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
 
-    .char-lead figure {
-      margin: 0;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      background: #14111A;
-    }
-
-    .char-lead img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      transition: transform 0.7s var(--ease);
-    }
-
-    .char-lead:hover img { transform: scale(1.02); }
-
-    .char-lead-body {
-      padding: 26px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 4px;
-    }
-
-    .char-lead-body .style-en {
-      font-family: var(--display);
-      font-size: clamp(20px, 2.6vw, 27px);
-      line-height: 1.2;
-    }
-
-    .char-lead-body .style-ko {
-      font-size: 13px;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-    }
-
-    .char-lead-body p {
-      margin-top: 8px;
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--muted);
-      max-width: 40em;
-    }
-
-    .char-lead-body .btn { margin-top: 16px; }
-
-    .char-grid {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .char-card {
+    .visual-card {
       display: flex;
       flex-direction: column;
       background: var(--surface);
@@ -511,72 +451,65 @@
       overflow: hidden;
     }
 
-    .char-card figure {
-      margin: 0;
-      aspect-ratio: 3 / 4;
+    .visual-card.span-2 { grid-column: 1 / -1; }
+
+    /* 원본 비율 그대로 보여준다: 가로 1672×941(16:9), 세로 941×1672(9:16) */
+    .visual-shot {
       overflow: hidden;
       background: #14111A;
     }
 
-    .char-card img {
+    .visual-card.landscape .visual-shot { aspect-ratio: 16 / 9; }
+    .visual-card.portrait .visual-shot { aspect-ratio: 9 / 16; }
+
+    .visual-shot img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 12%;
+      object-position: center;
       transition: transform 0.7s var(--ease);
     }
 
-    .char-card:hover img { transform: scale(1.03); }
+    .visual-card:hover .visual-shot img { transform: scale(1.015); }
 
-    .char-body {
-      padding: 14px 14px 16px;
+    .visual-body {
+      padding: 16px 20px 20px;
       display: flex;
       flex-direction: column;
       gap: 3px;
       flex: 1;
     }
 
-    .char-body .style-en {
+    .visual-body .style-en {
       font-family: var(--display);
-      font-size: 17px;
+      font-size: clamp(17px, 2.2vw, 21px);
       line-height: 1.25;
     }
 
-    .char-body .style-ko {
+    .visual-body .style-ko {
       font-size: 13px;
       color: var(--muted);
       letter-spacing: 0.02em;
     }
 
-    .char-body p {
-      margin-top: 5px;
-      font-size: 13px;
-      line-height: 1.55;
+    .visual-body p {
+      margin: 6px 0 14px;
+      font-size: 14px;
+      line-height: 1.6;
       color: var(--muted);
+      max-width: 52em;
     }
 
-    .char-body .btn {
+    .visual-body .btn {
       margin-top: auto;
-      justify-content: center;
-      padding: 6px 12px;
+      align-self: flex-start;
+      padding: 6px 13px;
       font-size: 13px;
-    }
-
-    @media (max-width: 900px) {
-      .char-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 760px) {
-      .char-lead { grid-template-columns: minmax(0, 1fr); }
-      .char-lead-body { padding: 18px 18px 20px; }
-      .char-lead-body .btn { margin-top: 10px; }
     }
 
     @media (max-width: 620px) {
-      .char-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-      .char-card { flex-direction: row; }
-      .char-card figure { width: 42%; flex: none; }
-      .char-body { padding: 14px 16px 16px; }
+      .visual-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .visual-body { padding: 14px 16px 16px; }
     }
 
     /* ---------- Release ---------- */
@@ -754,7 +687,7 @@
       <a href="#bio">Bio</a>
       <a href="#lore">Lore</a>
       <a href="#logos">Logos</a>
-      <a href="#characters">Characters</a>
+      <a href="#characters">Visuals</a>
       <a href="#release">Release</a>
       <a href="#channels">Channels &amp; Contact</a>
       <a href="#brand">Palette &amp; Type</a>
@@ -884,82 +817,66 @@
       <p class="note-line">PNG는 같은 아트워크의 무손실 1206 × 947 파일이고, SVG는 텍스트가 편집 가능한 벡터 원본입니다. JPG는 미리보기와 같은 파일입니다.</p>
     </section>
 
-    <!-- ===== Characters ===== -->
+    <!-- ===== Characters & Visuals ===== -->
     <section id="characters">
-      <h2>Characters</h2>
-      <p class="lede">가상 보컬리스트의 포토리얼 인물사진과, 같은 인물을 다섯 화풍으로 그린 스타일 시안 5종입니다.</p>
+      <h2>Characters &amp; Visuals</h2>
+      <p class="lede">가상 보컬리스트의 공식 캐릭터 레퍼런스 시트와 스테이지·보컬·악기 비주얼, 모두 네 장입니다.</p>
 
-      <div class="char-lead">
-        <figure>
-          <img src="assets/character-portrait-photoreal.jpg" width="1122" height="1402"
-               alt="LULLAGRAVE 캐릭터 — 포토리얼 인물사진(얼굴 클로즈업)" />
+      <div class="visual-grid">
+        <figure class="visual-card span-2 landscape">
+          <div class="visual-shot">
+            <img src="assets/lullagrave-character-sheet.jpg" width="1672" height="941"
+                 alt="LULLAGRAVE 캐릭터 레퍼런스 시트 — 정면·측면·후면 전신과 얼굴 클로즈업" />
+          </div>
+          <figcaption class="visual-body">
+            <span class="style-en">Character Reference Sheet</span>
+            <span class="style-ko">캐릭터 레퍼런스 시트</span>
+            <p>정면·측면·후면 전신과 얼굴 클로즈업을 한 장에 담은 공식 캐릭터 시트입니다. 벨벳 드레스의 실루엣, 레이어드 시스루 베일, 머리 장식과 달 크레스트까지 이 비주얼을 기준으로 삼습니다.</p>
+            <a class="btn" href="assets/lullagrave-character-sheet.jpg" download="LULLAGRAVE-character-sheet-1672x941.jpg">JPG 저장 · 1672 × 941</a>
+          </figcaption>
         </figure>
-        <div class="char-lead-body">
-          <span class="style-en">Photoreal Portrait</span>
-          <span class="style-ko">포토리얼 인물사진</span>
-          <p>동일한 캐릭터 정체성을 유지한 얼굴 중심의 프레스·프로필 컷입니다. 피부결과 머리카락, 벨벳과 시스루 소재를 살린 클로즈업으로 공식 사이트·스트리밍 프로필과 인터뷰 헤더에 적합합니다.</p>
-          <a class="btn" href="assets/character-portrait-photoreal.jpg" download="LULLAGRAVE-character-portrait-photoreal.jpg">JPG 저장 · 1122 × 1402</a>
-        </div>
+
+        <figure class="visual-card portrait">
+          <div class="visual-shot">
+            <img src="assets/lullagrave-stage-clocktower.jpg" width="941" height="1672" loading="lazy"
+                 alt="LULLAGRAVE 스테이지 전신 — 부서진 시계탑 배경, 조명 아래 무대 위 보컬리스트" />
+          </div>
+          <figcaption class="visual-body">
+            <span class="style-en">Broken Clocktower Stage</span>
+            <span class="style-ko">부서진 시계탑 스테이지</span>
+            <p>부서진 시계탑을 배경으로 무대에 선 전신 컷. 매달린 등불과 조명, 관객 실루엣까지 담아 라이브 포스터와 공연 비주얼에 씁니다.</p>
+            <a class="btn" href="assets/lullagrave-stage-clocktower.jpg" download="LULLAGRAVE-stage-clocktower-941x1672.jpg">JPG 저장 · 941 × 1672</a>
+          </figcaption>
+        </figure>
+
+        <figure class="visual-card portrait">
+          <div class="visual-shot">
+            <img src="assets/lullagrave-vocal-closeup.jpg" width="941" height="1672" loading="lazy"
+                 alt="LULLAGRAVE 보컬 클로즈업 — 마이크를 든 얼굴과 진주 머리 장식" />
+          </div>
+          <figcaption class="visual-body">
+            <span class="style-en">Vocal Close-up</span>
+            <span class="style-ko">보컬 클로즈업</span>
+            <p>마이크를 든 순간의 얼굴 클로즈업. 진주 장식과 시스루 베일의 질감을 살려 앨범 커버, 스트리밍 프로필, 인터뷰 헤더에 적합합니다.</p>
+            <a class="btn" href="assets/lullagrave-vocal-closeup.jpg" download="LULLAGRAVE-vocal-closeup-941x1672.jpg">JPG 저장 · 941 × 1672</a>
+          </figcaption>
+        </figure>
+
+        <figure class="visual-card span-2 landscape">
+          <div class="visual-shot">
+            <img src="assets/lullagrave-synth-cello.jpg" width="1672" height="941" loading="lazy"
+                 alt="LULLAGRAVE 신스 첼로와 부서진 오르골 — 잿빛 폐허의 작업실, 창밖 폐허 도시" />
+          </div>
+          <figcaption class="visual-body">
+            <span class="style-en">Synth-Cello &amp; Broken Music Box</span>
+            <span class="style-ko">신스 첼로와 부서진 오르골</span>
+            <p>잿빛 폐허의 작업실에서 신스 첼로를 켜는 장면. 부서진 오르골과 유리관, 창밖의 폐허 도시가 첫 싱글의 사운드 아카이브 로어를 그대로 시각화합니다.</p>
+            <a class="btn" href="assets/lullagrave-synth-cello.jpg" download="LULLAGRAVE-synth-cello-1672x941.jpg">JPG 저장 · 1672 × 941</a>
+          </figcaption>
+        </figure>
       </div>
 
-      <div class="char-grid">
-        <article class="char-card">
-          <figure><img src="assets/character-photoreal.jpg" width="941" height="1672" loading="lazy"
-                       alt="LULLAGRAVE 캐릭터 — 실사 모델(Photoreal) 버전" /></figure>
-          <div class="char-body">
-            <span class="style-en">Photoreal</span>
-            <span class="style-ko">실사 모델</span>
-            <p>실제 퍼포머의 질감과 절제된 달빛 조명. 프로필·프레스 이미지에 적합합니다.</p>
-            <a class="btn" href="assets/character-photoreal.jpg" download="LULLAGRAVE-character-photoreal.jpg">JPG 저장</a>
-          </div>
-        </article>
-
-        <article class="char-card">
-          <figure><img src="assets/character-2.5d.jpg" width="941" height="1672" loading="lazy"
-                       alt="LULLAGRAVE 캐릭터 — 2.5D 버전" /></figure>
-          <div class="char-body">
-            <span class="style-en">2.5D</span>
-            <span class="style-ko">입체 표현</span>
-            <p>게임 시네마틱과 회화 사이의 입체 표현. 라이브 비주얼·모션 포스터에 적합합니다.</p>
-            <a class="btn" href="assets/character-2.5d.jpg" download="LULLAGRAVE-character-2.5d.jpg">JPG 저장</a>
-          </div>
-        </article>
-
-        <article class="char-card">
-          <figure><img src="assets/character-anime.jpg" width="941" height="1672" loading="lazy"
-                       alt="LULLAGRAVE 캐릭터 — 애니메이션(Anime) 버전" /></figure>
-          <div class="char-body">
-            <span class="style-en">Anime</span>
-            <span class="style-ko">애니메이션</span>
-            <p>정교한 선화와 절제된 표정. 뮤직비디오 컷·가사 영상에 적합합니다.</p>
-            <a class="btn" href="assets/character-anime.jpg" download="LULLAGRAVE-character-anime.jpg">JPG 저장</a>
-          </div>
-        </article>
-
-        <article class="char-card">
-          <figure><img src="assets/character-illustration.jpg" width="940" height="1672" loading="lazy"
-                       alt="LULLAGRAVE 캐릭터 — 일러스트(Illustration) 버전" /></figure>
-          <div class="char-body">
-            <span class="style-en">Illustration</span>
-            <span class="style-ko">일러스트</span>
-            <p>붓결과 종이 같은 질감의 아트북 스타일. 싱글 커버에 적합합니다.</p>
-            <a class="btn" href="assets/character-illustration.jpg" download="LULLAGRAVE-character-illustration.jpg">JPG 저장</a>
-          </div>
-        </article>
-
-        <article class="char-card">
-          <figure><img src="assets/character-sd.jpg" width="1173" height="1341" loading="lazy"
-                       alt="LULLAGRAVE 캐릭터 — SD(2.5등신) 버전" /></figure>
-          <div class="char-body">
-            <span class="style-en">SD</span>
-            <span class="style-ko">2.5등신</span>
-            <p>약 2.5등신의 작은 비율. 굿즈·스티커·SNS 이모티콘에 적합합니다.</p>
-            <a class="btn" href="assets/character-sd.jpg" download="LULLAGRAVE-character-sd.jpg">JPG 저장</a>
-          </div>
-        </article>
-      </div>
-
-      <p class="note-line">인물사진과 다섯 버전 모두 같은 얼굴 비율·헤어 실루엣·복식·달 장식·색을 유지합니다. 캐릭터 이름과 공식 설정은 확정 전 제안 상태입니다.</p>
+      <p class="note-line">네 장 모두 같은 얼굴 비율·헤어 실루엣·복식·달 크레스트 장식·색을 유지합니다. 캐릭터 이름과 공식 설정은 확정 전 제안 상태입니다.</p>
     </section>
 
     <!-- ===== Release ===== -->
